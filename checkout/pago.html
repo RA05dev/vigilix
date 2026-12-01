@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="checkout.css?v=20261124-11">
+    <link rel="stylesheet" href="checkout.css?v=20261129-29">
 </head>
 
 <body data-checkout-page="pago">
@@ -18,24 +18,33 @@
 
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="../index.html"><span>◆</span> VIGILIX</a>
-            <a class="back-link" href="envio.html">← Editar envío</a>
+            <a class="brand" href="../index.html"><img src="../assets/logo-vigilix.svg" alt="" class="brand-emblem"><span>VIGIL<strong style="color:var(--cyan)">IX</strong></span></a>
+            <ol class="header-steps" aria-label="Progreso de compra">
+                <li class="done"><span class="step-num">✓</span>Carrito</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li class="done"><span class="step-num">✓</span>Envío</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li class="active"><span class="step-num">3</span>Pago</li>
+            </ol>
+            <div class="header-actions">
+                <span class="ssl-pill">🔒 SSL 256-bit</span>
+                <a class="back-link" href="envio.html">← Editar envío</a>
+            </div>
         </div>
     </header>
 
     <main class="checkout-shell">
-        <div class="eyebrow">Compra online</div>
-        <h1>Elige tu método de pago</h1>
-        <p class="lead">Haz clic en un método para desplegarlo o vuelve a hacer clic en su título para contraerlo y cambiar rápidamente.</p>
-
-        <ol class="steps">
-            <li class="done">1. Carrito</li>
-            <li class="done">2. Envío</li>
-            <li class="active">3. Pago y confirmación</li>
-        </ol>
-
         <div class="layout">
-            <section class="panel">
+            <div class="checkout-main-col">
+                <div class="checkout-page-heading">
+                    <div>
+                        <div class="eyebrow">Paso 3 de 3 · Pago seguro</div>
+                        <h1>Elige tu método de pago</h1>
+                        <p class="lead">Haz clic en un método para desplegarlo o contrae su cabecera para cambiar rápidamente.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
                 <h2>Método de pago</h2>
 
                 <!-- Opción 1: Tarjeta -->
@@ -56,6 +65,25 @@
                     </div>
 
                     <div class="payment-detail-box" data-payment-panel="tarjeta">
+                        <!-- Vista previa en vivo de la tarjeta -->
+                        <div class="visual-card" id="visual-card">
+                            <div class="visual-card-top">
+                                <div class="card-chip"></div>
+                                <span id="visual-card-brand" class="visual-card-brand">VISA / MC</span>
+                            </div>
+                            <div id="visual-card-number" class="visual-card-number">•••• •••• •••• ••••</div>
+                            <div class="visual-card-bottom">
+                                <div>
+                                    <small>TITULAR</small>
+                                    <span id="visual-card-holder">NOMBRE DEL TITULAR</span>
+                                </div>
+                                <div style="text-align:right">
+                                    <small>VENCE</small>
+                                    <span id="visual-card-expiry">MM/AA</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="field">
                             <label for="card-number">Número de tarjeta</label>
                             <div class="card-input-wrap">
@@ -80,7 +108,10 @@
                             </div>
                         </div>
 
-                        <div class="security-note">🔒 Protección cifrada SSL. Nunca almacenamos tu número completo ni código CVV.</div>
+                        <div class="security-note" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                            <span>🔒 Protección cifrada SSL. Nunca almacenamos tu número completo ni código CVV.</span>
+                            <button type="button" class="button button-secondary button-sm" id="fill-card-demo">Rellenar ejemplo</button>
+                        </div>
                     </div>
                 </div>
 
@@ -98,6 +129,11 @@
                     </div>
 
                     <div class="payment-detail-box yape-box hidden" data-payment-panel="yape">
+                        <div class="wallet-steps">
+                            <span><strong>1.</strong> Escanea el QR o copia el número</span>
+                            <span><strong>2.</strong> Yapea el monto exacto</span>
+                            <span><strong>3.</strong> Ingresa tu código de operación</span>
+                        </div>
                         <div class="wallet-grid">
                             <div class="qr-card">
                                 <svg viewBox="0 0 120 120" role="img" aria-label="Código QR Yape Vigilix">
@@ -139,6 +175,9 @@
                                 <input id="yape-code" type="text" inputmode="numeric" maxlength="10" placeholder="Ej. 482910">
                             </div>
                         </div>
+                        <div style="display:flex;justify-content:flex-end;margin-top:6px">
+                            <button type="button" class="button button-secondary button-sm" id="fill-yape-demo">Rellenar ejemplo Yape</button>
+                        </div>
                     </div>
                 </div>
 
@@ -156,6 +195,11 @@
                     </div>
 
                     <div class="payment-detail-box plin-box hidden" data-payment-panel="plin">
+                        <div class="wallet-steps">
+                            <span><strong>1.</strong> Escanea el QR o copia el número</span>
+                            <span><strong>2.</strong> Plinea el monto exacto</span>
+                            <span><strong>3.</strong> Registra tu N° de operación</span>
+                        </div>
                         <div class="wallet-grid">
                             <div class="qr-card">
                                 <svg viewBox="0 0 120 120" role="img" aria-label="Código QR Plin Vigilix">
@@ -197,6 +241,9 @@
                                 <input id="plin-code" type="text" maxlength="14" placeholder="Ej. 0094821">
                             </div>
                         </div>
+                        <div style="display:flex;justify-content:flex-end;margin-top:6px">
+                            <button type="button" class="button button-secondary button-sm" id="fill-plin-demo">Rellenar ejemplo Plin</button>
+                        </div>
                     </div>
                 </div>
 
@@ -219,10 +266,13 @@
                             <input type="radio" name="codMode" value="efectivo" checked>
                             <strong>Efectivo al recibir</strong>
                         </label>
-                        <label class="radio-card" style="margin-bottom:0">
+                        <label class="radio-card" style="margin-bottom:10px">
                             <input type="radio" name="codMode" value="pos">
                             <strong>POS inalámbrico (Tarjeta al recibir)</strong>
                         </label>
+                        <p class="muted" style="margin:0;font-size:0.84rem">
+                            Importe al recibir: <strong data-order-total style="color:var(--text)"></strong> · <span id="cod-delivery-label"></span>. Coordinaremos fecha y horario de entrega tras confirmar tu orden.
+                        </p>
                     </div>
                 </div>
 
@@ -260,9 +310,10 @@
                 <h2 style="margin-top:24px">Datos de entrega</h2>
                 <div id="shipping-summary" class="muted"></div>
             </section>
+            </div>
 
-            <aside class="panel">
-                <h2>Tu pedido</h2>
+            <aside class="panel sticky-summary">
+                <h2>Resumen del pago</h2>
                 <div id="summary-items"></div>
                 <div class="summary-line"><span>Subtotal</span><strong id="subtotal"></strong></div>
                 <div id="summary-discount-row" class="summary-line hidden">
@@ -272,15 +323,36 @@
                 <div class="summary-line"><span>Envío</span><strong id="shipping-cost"></strong></div>
                 <div class="summary-line summary-total"><span>Total a pagar</span><strong id="total"></strong></div>
 
+                <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:var(--muted);margin:12px 0;cursor:pointer;line-height:1.45">
+                    <input type="checkbox" id="checkout-legal-consent" checked style="width:auto;margin-top:3px;accent-color:var(--cyan)">
+                    <span>Acepto los <a href="../legal.html#terminos" target="_blank" style="color:var(--cyan);text-decoration:underline">Términos y Condiciones</a> y la <a href="../legal.html#privacidad" target="_blank" style="color:var(--cyan);text-decoration:underline">Política de Protección de Datos (Ley N° 29733)</a>.</span>
+                </label>
+
                 <button id="finish" class="button button-primary" type="button">Pagar con tarjeta ahora</button>
                 <p id="error" class="error" role="alert"></p>
+
+                <div class="gateway-trust-list">
+                    <span>🔒 Transacción encriptada de extremo a extremo</span>
+                    <span>🧾 Emitimos Boleta y Factura electrónica</span>
+                    <span>✅ Confirmación inmediata con código #VGX</span>
+                </div>
             </aside>
         </div>
     </main>
 
-    <script src="../js/productos.js?v=20261124-11"></script>
-    <script src="../js/commerce.js?v=20261124-11"></script>
-    <script src="../js/checkout.js?v=20261124-11"></script>
+    <!-- Overlay animado estilo pasarela de pagos -->
+    <div id="gateway-overlay" class="gateway-overlay hidden" role="status" aria-live="polite">
+        <div class="gateway-modal">
+            <div class="gateway-spinner"></div>
+            <h3 id="gateway-title">Procesando transacción segura…</h3>
+            <p id="gateway-subtitle">No cierres ni recargues esta ventana mientras validamos tu pedido.</p>
+        </div>
+    </div>
+
+    <script src="../js/productos.js?v=20261129-32"></script>
+    <script src="../js/commerce.js?v=20261129-32"></script>
+    <script src="../js/auth.js?v=20261129-29"></script>
+    <script src="../js/checkout.js?v=20261129-29"></script>
 </body>
 
 </html>

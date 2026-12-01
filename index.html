@@ -3,8 +3,7 @@
 
 <head>
     <script>
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),
-        event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQHF4V39');
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQHF4V39');
     </script>
 
     <meta charset="UTF-8">
@@ -37,8 +36,8 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/base.css?v=20261124-10">
-    <link rel="stylesheet" href="css/home.css?v=20261124-10">
+    <link rel="stylesheet" href="css/base.css?v=20261129-33">
+    <link rel="stylesheet" href="css/home.css?v=20261129-33">
 </head>
 
 <body class="home-page">
@@ -48,7 +47,7 @@
     <header>
         <div class="container header-content">
             <a href="#" class="logo">
-                <i class="fa-solid fa-shield-halved"></i> VIGILIX
+                <img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span class="brand-wordmark">VIGIL<strong>IX</strong><em>SECURITY</em></span>
             </a>
 
             <button type="button" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
@@ -68,7 +67,13 @@
                     <i class="fa-solid fa-search"></i>
                     <input type="text" id="search-input" placeholder="Buscar SKU, Hikvision, ZKTeco, Simplex...">
                 </div>
-                <a href="carrito.html" class="cart-wrapper desktop-cart" title="Ir al Carrito">
+                <a href="cuenta.html" class="account-link" data-account-link title="Mi cuenta">
+                    <i class="fa-regular fa-user"></i><span>Ingresar</span>
+                </a>
+                <a href="admin.html" class="account-link admin-pill hidden" data-admin-only title="Panel de administración">
+                    <i class="fa-solid fa-gauge-high"></i><span>Admin</span>
+                </a>
+                <a href="carrito.html" class="cart-wrapper desktop-cart" data-client-only title="Ir al Carrito">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <div class="cart-counter" id="cart-counter">0</div>
                 </a>
@@ -76,7 +81,7 @@
         </div>
     </header>
 
-    <a href="carrito.html" class="cart-wrapper mobile-cart" title="Ir al carrito" aria-label="Ir al carrito">
+    <a href="carrito.html" class="cart-wrapper mobile-cart" data-client-only title="Ir al carrito" aria-label="Ir al carrito">
         <i class="fa-solid fa-cart-shopping"></i>
         <div class="cart-counter">0</div>
     </a>
@@ -163,19 +168,23 @@
         </div>
     </section>
 
-    <!-- BANDA DE MARCAS AUTORIZADAS -->
+    <!-- BANDA DE MARCAS AUTORIZADAS (CLICABLES PARA FILTRAR) -->
     <section class="brands-bar" aria-label="Marcas distribuidas">
         <div class="container brands-bar-inner">
             <span class="brands-label"><i class="fa-solid fa-shield-check"></i> Ecosistema de marcas líderes</span>
             <div class="brands-row">
-                <span class="brand-item">HIKVISION</span>
-                <span class="brand-item">SIMPLEX</span>
-                <span class="brand-item">HONEYWELL</span>
-                <span class="brand-item">NOTIFIER</span>
-                <span class="brand-item">ZKTECO</span>
-                <span class="brand-item">WESTERN DIGITAL</span>
-                <span class="brand-item">UBIQUITI</span>
-                <span class="brand-item">APC / VERTIV</span>
+                <button type="button" class="brand-item" data-brand-quick="HIKVISION" onclick="filterByBrand('HIKVISION')">HIKVISION</button>
+                <button type="button" class="brand-item" data-brand-quick="DAHUA" onclick="filterByBrand('DAHUA')">DAHUA</button>
+                <button type="button" class="brand-item" data-brand-quick="DSC" onclick="filterByBrand('DSC')">DSC</button>
+                <button type="button" class="brand-item" data-brand-quick="HONEYWELL" onclick="filterByBrand('HONEYWELL')">HONEYWELL</button>
+                <button type="button" class="brand-item" data-brand-quick="PARADOX" onclick="filterByBrand('PARADOX')">PARADOX</button>
+                <button type="button" class="brand-item" data-brand-quick="AJAX" onclick="filterByBrand('AJAX')">AJAX</button>
+                <button type="button" class="brand-item" data-brand-quick="SIMPLEX" onclick="filterByBrand('SIMPLEX')">SIMPLEX</button>
+                <button type="button" class="brand-item" data-brand-quick="NOTIFIER" onclick="filterByBrand('NOTIFIER')">NOTIFIER</button>
+                <button type="button" class="brand-item" data-brand-quick="ZKTECO" onclick="filterByBrand('ZKTECO')">ZKTECO</button>
+                <button type="button" class="brand-item" data-brand-quick="WESTERN DIGITAL" onclick="filterByBrand('WESTERN DIGITAL')">WESTERN DIGITAL</button>
+                <button type="button" class="brand-item" data-brand-quick="UBIQUITI" onclick="filterByBrand('UBIQUITI')">UBIQUITI</button>
+                <button type="button" class="brand-item" data-brand-quick="APC" onclick="filterByBrand('APC')">APC / VERTIV</button>
             </div>
         </div>
     </section>
@@ -209,8 +218,19 @@
                     <div class="cat-card-content">
                         <div class="cat-icon-badge"><i class="fa-solid fa-fire-extinguisher"></i></div>
                         <h3>Detección de Incendios</h3>
-                        <p>Paneles direccionables, detectores fotoeléctricos, estaciones manuales y
-                            sirenas estroboscópicas.</p>
+                        <p>Paneles Simplex y Honeywell, detectores fotoeléctricos/beam, módulos, fuentes NAC y sirenas UL.</p>
+                        <span class="cat-link">Explorar Equipos <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="#equipos" class="cat-card" onclick="filterProducts('intrusion')">
+                    <img class="cat-card-bg"
+                        src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=80"
+                        alt="Intrusión y Alarmas Antirrobo">
+                    <div class="cat-card-content">
+                        <div class="cat-icon-badge"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Intrusión & Alarmas</h3>
+                        <p>Paneles cableados e inalámbricos DSC, Honeywell Vista, Paradox y AJAX, PIR 90°/exterior, magnéticos y comunicadores IP/4G.</p>
                         <span class="cat-link">Explorar Equipos <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
                 </a>
@@ -284,17 +304,22 @@
                 <div class="filter-tabs">
                     <button type="button" class="filter-btn active" data-filter="todos" onclick="filterProducts('todos', this)">Todos</button>
                     <button type="button" class="filter-btn" data-filter="residencial" onclick="filterProducts('residencial', this)">Residencial</button>
-                    <button type="button" class="filter-btn" data-filter="cctv" onclick="filterProducts('cctv', this)">CCTV & NVR</button>
+                    <button type="button" class="filter-btn" data-filter="cctv" onclick="filterProducts('cctv', this)">CCTV</button>
                     <button type="button" class="filter-btn" data-filter="incendio" onclick="filterProducts('incendio', this)">Incendios</button>
-                    <button type="button" class="filter-btn" data-filter="acceso" onclick="filterProducts('acceso', this)">Acceso Biométrico</button>
-                    <button type="button" class="filter-btn" data-filter="redes" onclick="filterProducts('redes', this)">Redes & Energía</button>
+                    <button type="button" class="filter-btn" data-filter="intrusion" onclick="filterProducts('intrusion', this)">Intrusión / Alarmas</button>
+                    <button type="button" class="filter-btn" data-filter="acceso" onclick="filterProducts('acceso', this)">Acceso</button>
+                    <button type="button" class="filter-btn" data-filter="redes" onclick="filterProducts('redes', this)">Redes</button>
                 </div>
 
                 <div class="catalog-meta-controls">
-                    <button type="button" class="btn-kit-cta" onclick="VigilixTools.openKitBuilder()">
-                        <i class="fa-solid fa-cubes"></i> Arma tu Kit CCTV
+                    <button type="button" class="btn-kit-cta" onclick="VigilixTools.openKitBuilder('cctv')">
+                        <i class="fa-solid fa-cubes"></i> Arma tu Kit
                     </button>
-                    <span class="results-count" id="catalog-results-count"></span>
+                    <span class="toolbar-divider" aria-hidden="true"></span>
+                    <button type="button" class="btn-filters" id="btn-open-filters" onclick="openFiltersDrawer()">
+                        <i class="fa-solid fa-sliders"></i> Filtros
+                        <span id="active-filters-badge" class="filters-count-badge hidden">0</span>
+                    </button>
                     <select id="catalog-sort" class="catalog-sort" aria-label="Ordenar productos" onchange="sortProducts(this.value)">
                         <option value="featured">Ordenar: Destacados</option>
                         <option value="price-asc">Precio: menor a mayor</option>
@@ -304,7 +329,12 @@
                 </div>
             </div>
 
-            <!-- Grid Principal de Equipos (renderizado desde js/productos.js) -->
+            <div class="catalog-subbar">
+                <div id="active-filters-chips" class="active-filters-chips"></div>
+                <span class="results-count" id="catalog-results-count"></span>
+            </div>
+
+            <!-- Grid Principal de Equipos (renderizado desde js/productos.js?v=20261129-32) -->
             <div class="prod-grid" id="main-catalog"></div>
 
         </div>
@@ -314,9 +344,8 @@
     <section id="licencias" class="licenses-section">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-key"></i> Licencias VMS, Analítica y Cloud</h2>
-                <p>Plataformas de software de gestión centralizada para centros de control (SOC) y respaldo en la nube.
-                    Activación electrónica oficial y soporte en despliegue de servidores.</p>
+                <h2><i class="fa-solid fa-key"></i> Licencias VMS, Monitoreo de Alarmas y Cloud</h2>
+                <p>Licenciamiento oficial para centros de control (<strong>HikCentral</strong>, <strong>Hik-Connect Team</strong>, <strong>Dahua DSS Pro</strong>, monitoreo de alarmas IP/4G <strong>SIA DC-09 / AJAX PRO</strong> y <strong>Vigilix Cloud</strong>). Para proyectos pequeños también brindamos soporte en clientes gratuitos como <strong>iVMS-4200</strong> y <strong>SmartPSS Lite</strong>.</p>
             </div>
             <div class="license-grid"></div>
         </div>
@@ -326,89 +355,125 @@
     <section id="soporte" class="support-section">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-screwdriver-wrench"></i> Soporte Técnico e Ingeniería B2B</h2>
-                <p>Acompañamos a los integradores desde el cálculo de ingeniería hasta la puesta en marcha en sitio.
-                    Accede a nuestras utilidades técnicas.</p>
+                <h2><i class="fa-solid fa-screwdriver-wrench"></i> Soporte Técnico, Software & Ingeniería B2B</h2>
+                <p>Utilitarios oficiales de Hikvision, Dahua y fabricantes de alarmas, junto a nuestras herramientas de cálculo y dimensionamiento.</p>
             </div>
 
             <div class="support-grid">
                 <div class="support-box">
-                    <h3><i class="fa-solid fa-download"></i> Herramientas & Utilitarios</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.92rem;">Software oficial para detección de
-                        equipos en red, cálculo de discos duros y actualización de firmware.</p>
+                    <h3><i class="fa-solid fa-download"></i> Software Oficial (CCTV & Alarmas)</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Utilitarios gratuitos de fábrica para búsqueda IP, monitoreo PC y programación de paneles.</p>
                     <div class="tool-list">
                         <div class="tool-item"
-                            onclick="showSystemToast('Descarga Iniciada', 'Descargando SADP Tool v3.1.4 (Buscador IP)...')">
-                            <span><i class="fa-solid fa-network-wired" style="margin-right:8px;"></i> SADP Tool v3.1.4
-                                (Windows/Mac)</span>
+                            onclick="showSystemToast('Hikvision HiTools & SADP', 'Enlace oficial preparado: HiTools Delivery + SADP Tool v3.1 (búsqueda IP y firmware).')">
+                            <span><i class="fa-solid fa-network-wired" style="margin-right:8px;"></i> HiTools Delivery & SADP Tool (Hikvision)</span>
                             <i class="fa-solid fa-cloud-arrow-down"></i>
                         </div>
                         <div class="tool-item"
-                            onclick="VigilixTools.openStorageCalc()">
-                            <span><i class="fa-solid fa-calculator" style="margin-right:8px;"></i> Calculadora Storage &
-                                Ancho de Banda</span>
-                            <i class="fa-solid fa-up-right-from-square"></i>
+                            onclick="showSystemToast('iVMS-4200 / Hik-Connect', 'Software gratuito iVMS-4200 (PC) y Hik-Connect para CCTV, acceso y alarmas AX PRO.')">
+                            <span><i class="fa-solid fa-desktop" style="margin-right:8px;"></i> iVMS-4200 (Gratis PC) & Hik-Connect</span>
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
                         </div>
                         <div class="tool-item"
-                            onclick="VigilixTools.openNfpaCalc()">
-                            <span><i class="fa-solid fa-car-battery" style="margin-right:8px;"></i> Calculadora de
-                                Baterías Incendio (NFPA 72)</span>
-                            <i class="fa-solid fa-up-right-from-square"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="support-box">
-                    <h3><i class="fa-solid fa-laptop-medical"></i> Puesta en Marcha & Lab</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.92rem;">Nuestros ingenieros certificados te
-                        asisten remotamente vía AnyDesk/TeamViewer en configuraciones críticas.</p>
-                    <div class="tool-list">
-                        <div class="tool-item"
-                            onclick="showSystemToast('Ticket de Ingeniería', 'Redirigiendo al formulario para agendar sesión remota...')">
-                            <span><i class="fa-solid fa-circle-nodes" style="margin-right:8px;"></i> Configuración de
-                                lazo direccionable Simplex/Honeywell</span>
-                            <i class="fa-solid fa-chevron-right"></i>
+                            onclick="showSystemToast('Dahua ConfigTool & SmartPSS Lite', 'Paquete oficial Dahua Toolbox: ConfigTool (IP) + SmartPSS Lite gratuito.')">
+                            <span><i class="fa-solid fa-toolbox" style="margin-right:8px;"></i> Dahua ConfigTool & SmartPSS Lite</span>
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
                         </div>
                         <div class="tool-item"
-                            onclick="showSystemToast('Ticket de Ingeniería', 'Asistencia para despliegue de servidor HikCentral...')">
-                            <span><i class="fa-solid fa-server" style="margin-right:8px;"></i> Despliegue de Servidor
-                                VMS y Apertura de Puertos</span>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                        <div class="tool-item"
-                            onclick="showSystemToast('Portal RMA', 'Abriendo guía de diagnóstico y garantías RMA...')">
-                            <span><i class="fa-solid fa-shield-virus" style="margin-right:8px;"></i> Trámite de Garantía
-                                Express (RMA) y Préstamo</span>
-                            <i class="fa-solid fa-chevron-right"></i>
+                            onclick="showSystemToast('Software de Alarmas', 'Programadores oficiales: DSC DLS 5, Honeywell Compass 2.0, Paradox BabyWare y AJAX PRO.')">
+                            <span><i class="fa-solid fa-shield-halved" style="margin-right:8px;"></i> DSC DLS 5 · Compass · BabyWare · AJAX PRO</span>
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
                         </div>
                     </div>
                 </div>
 
                 <div class="support-box">
-                    <h3><i class="fa-solid fa-graduation-cap"></i> Academia Vigilix</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.92rem;">Capacitaciones técnicas presenciales y
-                        online con certificación oficial de fábrica para tu personal técnico.</p>
+                    <h3><i class="fa-solid fa-calculator"></i> Herramientas de Ingeniería Vigilix</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Calculadoras interactivas y asistencia técnica remota para dimensionar proyectos sin errores.</p>
                     <div class="tool-list">
-                        <div class="tool-item"
-                            onclick="showSystemToast('Inscripción Abierta', 'Pre-inscripción registrada para certificación HCSA...')">
-                            <span><i class="fa-solid fa-award" style="margin-right:8px;"></i> Certificación HCSA
-                                (Hikvision Certified Security)</span>
-                            <span style="font-size: 0.75rem; color: var(--accent-amber);">Cupos Activos</span>
+                        <div class="tool-item" onclick="VigilixTools.openKitBuilder('intrusion')">
+                            <span><i class="fa-solid fa-cubes" style="margin-right:8px;"></i> Arma tu Kit (CCTV, Incendio, Intrusión, Acceso, Redes)</span>
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                        </div>
+                        <div class="tool-item" onclick="VigilixTools.openStorageCalc()">
+                            <span><i class="fa-solid fa-hard-drive" style="margin-right:8px;"></i> Calculadora Storage & Ancho de Banda CCTV</span>
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                        </div>
+                        <div class="tool-item" onclick="VigilixTools.openNfpaCalc()">
+                            <span><i class="fa-solid fa-car-battery" style="margin-right:8px;"></i> Calculadora de Baterías Incendio (NFPA 72)</span>
+                            <i class="fa-solid fa-up-right-from-square"></i>
                         </div>
                         <div class="tool-item"
-                            onclick="showSystemToast('Inscripción Abierta', 'Pre-inscripción registrada para Taller NFPA 72...')">
-                            <span><i class="fa-solid fa-fire" style="margin-right:8px;"></i> Taller Normativa NFPA 72 e
-                                Inspecciones</span>
+                            onclick="showSystemToast('Soporte Remoto & RMA', 'Asistencia vía AnyDesk para HikCentral, DSS Pro, lazos Simplex/Honeywell y garantías RMA.')">
+                            <span><i class="fa-solid fa-laptop-medical" style="margin-right:8px;"></i> Puesta en Marcha Remota VMS & Garantía RMA</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="support-box">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Academia & Documentación UL</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Capacitaciones oficiales y fichas técnicas certificadas para licitaciones e inspecciones INDECI.</p>
+                    <div class="tool-list">
+                        <div class="tool-item"
+                            onclick="showSystemToast('Inscripción Abierta', 'Pre-inscripción registrada para certificación HCSA / Dahua DHSA...')">
+                            <span><i class="fa-solid fa-award" style="margin-right:8px;"></i> Certificación HCSA (Hikvision) & Dahua</span>
+                            <span style="font-size: 0.75rem; color: var(--accent-amber);">Cupos</span>
+                        </div>
+                        <div class="tool-item"
+                            onclick="showSystemToast('Taller Intrusión & Monitoreo', 'Programación práctica de DSC PowerSeries Neo, Honeywell Vista, AJAX y enlaces IP/4G.')">
+                            <span><i class="fa-solid fa-bell" style="margin-right:8px;"></i> Taller Alarmas DSC / Honeywell / AJAX</span>
+                            <span style="font-size: 0.75rem; color: var(--accent-cyan);">Online</span>
+                        </div>
+                        <div class="tool-item"
+                            onclick="showSystemToast('Inscripción Abierta', 'Pre-inscripción registrada para Taller NFPA 72 e Inspecciones INDECI...')">
+                            <span><i class="fa-solid fa-fire" style="margin-right:8px;"></i> Taller Normativa NFPA 72 e Inspecciones</span>
                             <span style="font-size: 0.75rem; color: var(--accent-cyan);">Online</span>
                         </div>
                         <div class="tool-item" id="btn-descarga-pdf"
                             onclick="showSystemToast('Catálogo PDF', 'Descargando Datasheets y Certificados UL/FM...')">
-                            <span><i class="fa-solid fa-file-pdf" style="margin-right:8px;"></i> Repositorio de
-                                Datasheets y Certificados UL</span>
+                            <span><i class="fa-solid fa-file-pdf" style="margin-right:8px;"></i> Repositorio de Datasheets y Certificados UL</span>
                             <i class="fa-solid fa-download"></i>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" style="background-color: var(--bg-base); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-circle-question"></i> Preguntas Frecuentes</h2>
+                <p>Resolvemos las dudas más comunes sobre envíos, pagos, facturación, kits y garantías en Perú.</p>
+            </div>
+
+            <div class="faq-grid">
+                <details class="faq-item" open>
+                    <summary>¿Necesito crear una cuenta para comprar en Vigilix?</summary>
+                    <p>No es obligatorio. Puedes comprar rápidamente como <strong>invitado</strong> o <strong>iniciar sesión / crear tu cuenta</strong> para guardar favoritos, autocompletar tu dirección y consultar tu historial en <a href="cuenta.html" style="color:var(--accent-cyan)">Mi Cuenta</a>. Si luego te registras con el mismo correo, tus pedidos previos se vinculan automáticamente.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Qué métodos de pago aceptan y emiten Factura?</summary>
+                    <p>Aceptamos <strong>Tarjeta (Visa, Mastercard, Amex)</strong>, <strong>Yape</strong>, <strong>Plin</strong> y <strong>Pago contraentrega</strong> (efectivo o POS). En todos los métodos puedes elegir <strong>Boleta de Venta</strong> o <strong>Factura electrónica con RUC</strong> (todos los precios incluyen IGV 18%).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cuánto tarda el envío a Lima y Provincias?</summary>
+                    <p><strong>Lima Metropolitana:</strong> S/ 10.00 (<strong>GRATIS</strong> desde S/ 500.00) con entrega en 24 a 48 horas hábiles. <strong>Provincias:</strong> S/ 25.00 vía Shalom u Olva Courier (2 a 5 días hábiles). <strong>Recojo coordinado:</strong> Gratis.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cómo puedo rastrear mi pedido, cotización B2B o reclamo?</summary>
+                    <p>Ingresa tu código (<strong>VGX-</strong> para pedidos, <strong>COT-</strong> para cotizaciones B2B o <strong>LR-</strong> para Libro de Reclamaciones) en nuestra página de <a href="rastreo.html" style="color:var(--accent-cyan)">Seguimiento en Vivo</a> para ver el estado actualizado y las respuestas de nuestro equipo.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Los equipos tienen garantía oficial y compatibilidad verificada?</summary>
+                    <p>Sí, todos los equipos cuentan con garantía oficial de 12 a 24 meses. Además puedes usar nuestro <strong>Configurador de Kits Compatibles</strong> (CCTV, Incendio NFPA 72, Redes PoE y Acceso) para validar puertos, baterías y almacenamiento antes de comprar o cotizar.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cómo protegen mis datos personales y dónde registro un reclamo?</summary>
+                    <p>Cumplimos con la <strong>Ley N° 29733</strong> de Protección de Datos Personales (<a href="legal.html#privacidad" style="color:var(--accent-cyan)">ver política y derechos ARCO</a>) y ponemos a tu disposición el <a href="reclamaciones.html" style="color:var(--accent-amber)">Libro de Reclamaciones Virtual</a> conforme al Código de Consumo (INDECOPI).</p>
+                </details>
             </div>
         </div>
     </section>
@@ -452,21 +517,30 @@
 
                     <div class="contact-details">
                         <div class="contact-row">
+                            <i class="fa-brands fa-whatsapp" style="color:#25d366"></i>
+                            <div>
+                                <strong style="display:block; font-family:var(--font-tech); font-size:1.1rem;">WhatsApp
+                                    Comercial & Soporte</strong>
+                                <a href="https://wa.me/51987654321?text=Hola%20Vigilix%2C%20deseo%20informaci%C3%B3n%20sobre%20equipos%20o%20proyectos%20de%20seguridad."
+                                    target="_blank" rel="noopener" data-contact-wa data-contact-wa-suffix=" — Chatear ahora →"
+                                    style="color:var(--accent-cyan); font-size:0.9rem; font-weight:600;">+51 987 654 321 — Chatear ahora →</a>
+                            </div>
+                        </div>
+                        <div class="contact-row">
                             <i class="fa-solid fa-phone-volume"></i>
                             <div>
                                 <strong style="display:block; font-family:var(--font-tech); font-size:1.1rem;">Central
                                     de Ventas Corporativas</strong>
-                                <span style="color:var(--text-secondary); font-size:0.9rem;">+51 (01) 640-9800 / Anexo
-                                    104</span>
+                                <a href="tel:+5116409800" data-contact-phone style="color:var(--text-secondary); font-size:0.9rem;">+51 (01) 640-9800 / Anexo 104</a>
                             </div>
                         </div>
                         <div class="contact-row">
                             <i class="fa-solid fa-envelope-open-text"></i>
                             <div>
-                                <strong style="display:block; font-family:var(--font-tech); font-size:1.1rem;">Correo de
-                                    Licitaciones</strong>
-                                <span
-                                    style="color:var(--text-secondary); font-size:0.9rem;">proyectos@vigilix-security.com</span>
+                                <strong style="display:block; font-family:var(--font-tech); font-size:1.1rem;">Correo
+                                    Corporativo y Licitaciones</strong>
+                                <a href="mailto:proyectos@vigilix-security.com?subject=Consulta%20Comercial%20Vigilix" data-contact-email
+                                    style="color:var(--accent-cyan); font-size:0.9rem;">proyectos@vigilix-security.com</a>
                             </div>
                         </div>
                         <div class="contact-row">
@@ -474,8 +548,7 @@
                             <div>
                                 <strong style="display:block; font-family:var(--font-tech); font-size:1.1rem;">Centro
                                     Logístico & Showroom</strong>
-                                <span style="color:var(--text-secondary); font-size:0.9rem;">Av. Javier Prado Este,
-                                    Distrito Financiero — Atención L-V 8:30 a 18:30</span>
+                                <span style="color:var(--text-secondary); font-size:0.9rem;"><span data-contact-address>Av. Javier Prado Este 4200, Santiago de Surco, Lima</span> — <span data-contact-schedule>L-V 8:30 a 18:30 · Sáb 9:00 a 13:00</span></span>
                             </div>
                         </div>
                     </div>
@@ -504,8 +577,9 @@
                         <select id="solution-type" name="solucion_proyecto" required>
                             <option value="CCTV y Videovigilancia IP">Videovigilancia IP & NVR (CCTV)</option>
                             <option value="Detección de Incendios">Detección y Alarma de Incendios (UL / NFPA)</option>
+                            <option value="Intrusión y Alarmas Antirrobo">Intrusión y Alarmas Antirrobo (DSC / Honeywell / Paradox / AJAX)</option>
                             <option value="Control de Acceso y Biometría">Control de Acceso Biométrico y Asistencia</option>
-                            <option value="Licencias VMS y Analítica">Licencias VMS (HikCentral / Analítica LPR)</option>
+                            <option value="Licencias VMS y Monitoreo">Licencias VMS (HikCentral / Dahua DSS Pro / Monitoreo Alarmas)</option>
                             <option value="Proyecto Integral Multi-Sistema">Proyecto Integral Multi-Sistema (Llave en mano)</option>
                         </select>
                     </div>
@@ -523,6 +597,13 @@
 
                     <input type="hidden" id="total-estimado-input" name="total_estimado" value="0">
 
+                    <div class="form-group full-width" style="margin-top:0.25rem">
+                        <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;text-transform:none;font-family:var(--font-body)">
+                            <input type="checkbox" id="b2b-privacy-consent" required style="width:auto;margin-top:3px;accent-color:var(--accent-cyan)">
+                            <span>Autorizo el tratamiento de mis datos conforme a la <a href="legal.html#privacidad" target="_blank" style="color:var(--accent-cyan);text-decoration:underline">Política de Protección de Datos (Ley N° 29733)</a> para recibir mi cotización y seguimiento.</span>
+                        </label>
+                    </div>
+
                     <div class="form-group full-width" style="margin-top: 0.5rem;">
                         <button type="submit" id="btn-submit-quote" class="btn-primary" style="width: 100%;">
                             <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud
@@ -533,24 +614,90 @@
         </div>
     </section>
 
+    <!-- DRAWER LATERAL DE FILTROS AVANZADOS -->
+    <div id="filters-drawer-backdrop" class="filters-drawer-backdrop" onclick="closeFiltersDrawer()"></div>
+    <aside id="filters-drawer" class="filters-drawer" aria-label="Filtros avanzados del catálogo">
+        <div class="filters-drawer-head">
+            <h3><i class="fa-solid fa-sliders"></i> Filtrar Catálogo</h3>
+            <button type="button" class="filters-drawer-close" onclick="closeFiltersDrawer()" aria-label="Cerrar filtros">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="filters-drawer-body">
+            <div class="filter-group-block">
+                <h4><i class="fa-solid fa-award"></i> Marcas</h4>
+                <div id="filter-brands-list" class="filter-brands-grid"></div>
+            </div>
+
+            <div class="filter-group-block">
+                <h4><i class="fa-solid fa-tags"></i> Rango de Precio (S/)</h4>
+                <div class="price-inputs-row">
+                    <div>
+                        <label for="filter-price-min">Mínimo</label>
+                        <input id="filter-price-min" type="number" min="0" step="10" placeholder="0">
+                    </div>
+                    <span>—</span>
+                    <div>
+                        <label for="filter-price-max">Máximo</label>
+                        <input id="filter-price-max" type="number" min="0" step="10" placeholder="3000">
+                    </div>
+                </div>
+                <div class="quick-price-pills">
+                    <button type="button" class="quick-price-btn" onclick="setQuickPrice(0, 200)">Hasta S/ 200</button>
+                    <button type="button" class="quick-price-btn" onclick="setQuickPrice(200, 600)">S/ 200 – S/ 600</button>
+                    <button type="button" class="quick-price-btn" onclick="setQuickPrice(600, 1500)">S/ 600 – S/ 1,500</button>
+                    <button type="button" class="quick-price-btn" onclick="setQuickPrice(1500, null)">+ S/ 1,500</button>
+                </div>
+            </div>
+
+            <div class="filter-group-block">
+                <h4><i class="fa-solid fa-plug-circle-bolt"></i> Tipo de Sistema y Kits</h4>
+                <div class="filter-checks-list">
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-wired"> <span>Cableados / Híbridos (DSC, Vista, PoE, UL)</span></label>
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-wireless"> <span>Inalámbricos / Wi‑Fi / 4G (AJAX, AX PRO, Smart)</span></label>
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-kits"> <span>Solo Kits completos listos para instalar</span></label>
+                </div>
+            </div>
+
+            <div class="filter-group-block">
+                <h4><i class="fa-solid fa-sparkles"></i> Disponibilidad y Etiquetas</h4>
+                <div class="filter-checks-list">
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-offers"> <span>Solo equipos en oferta (-XX%)</span></label>
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-instock"> <span>Solo con stock disponible</span></label>
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-new"> <span>Solo nuevos ingresos</span></label>
+                    <label class="filter-check-row"><input type="checkbox" id="filter-only-featured"> <span>Solo recomendados / destacados</span></label>
+                </div>
+            </div>
+        </div>
+        <div class="filters-drawer-foot">
+            <button type="button" class="btn-outline" onclick="resetCatalogFilters()">Limpiar todo</button>
+            <button type="button" class="btn-primary" id="btn-apply-filters" onclick="closeFiltersDrawer()">Ver productos</button>
+        </div>
+    </aside>
+
     <!-- FOOTER -->
     <footer>
         <div class="container footer-grid">
             <div class="footer-col">
                 <a href="#" class="logo" style="margin-bottom: 1rem;">
-                    <i class="fa-solid fa-shield-halved"></i> VIGILIX
+                    <img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span class="brand-wordmark">VIGIL<strong>IX</strong><em>SECURITY</em></span>
                 </a>
                 <p class="footer-desc">El nodo central para integradores y clientes de seguridad electrónica.
                     Infraestructura, licenciamiento, soporte de ingeniería y tienda online con despacho a todo el Perú.</p>
-                <div class="payment-badges" style="margin-bottom: 1.2rem;">
+                <div style="font-size:0.84rem;color:var(--text-secondary);display:grid;gap:5px;margin-bottom:1rem">
+                    <a href="https://wa.me/51987654321?text=Hola%20Vigilix%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" data-contact-wa data-contact-wa-suffix=" (WhatsApp)" style="color:#34d399"><i class="fa-brands fa-whatsapp"></i> +51 987 654 321 (WhatsApp)</a>
+                    <a href="mailto:proyectos@vigilix-security.com" data-contact-email style="color:var(--text-secondary)"><i class="fa-solid fa-envelope"></i> proyectos@vigilix-security.com</a>
+                    <span><i class="fa-solid fa-phone"></i> <span data-contact-phone>+51 (01) 640-9800</span> · RUC <span data-contact-ruc>20601234567</span></span>
+                </div>
+                <div class="payment-badges" style="margin-bottom: 1.1rem;">
                     <span class="pay-pill">VISA</span>
                     <span class="pay-pill">Mastercard</span>
                     <span class="pay-pill yape">Yape</span>
                     <span class="pay-pill plin">Plin</span>
                 </div>
                 <div class="social-links">
+                    <a href="mailto:proyectos@vigilix-security.com" title="Correo corporativo"><i class="fa-solid fa-envelope"></i></a>
                     <a href="#cotizar" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#cotizar" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
                     <a id="footer-whatsapp-link" href="#cotizar" target="_blank" rel="noopener" title="WhatsApp B2B"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
@@ -562,36 +709,43 @@
                     <li><a href="#equipos">Catálogo de Productos</a></li>
                     <li><a href="#licencias">Licencias HikCentral & VMS</a></li>
                     <li><a href="#soporte">Herramientas e Ingeniería</a></li>
-                    <li><a href="#cotizar">Cotizar Proyecto</a></li>
+                    <li><a href="#cotizar">Contacto y Cotizar Proyecto</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4>Compra Online</h4>
+                <h4>Compra y Legal</h4>
                 <ul class="footer-links">
-                    <li><a href="carrito.html">Mi Carrito</a></li>
-                    <li><a href="#equipos" onclick="filterProducts('residencial')">Seguridad Residencial</a></li>
-                    <li><a href="#soporte">Soporte & Garantías RMA</a></li>
-                    <li><a href="#cotizar">Registro de Proyectos</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta y Pedidos</a></li>
+                    <li><a href="rastreo.html">Rastrear Pedido / Cotización</a></li>
+                    <li><a href="legal.html#privacidad">Protección de Datos (Ley 29733)</a></li>
+                    <li><a href="legal.html#terminos">Términos y Garantías</a></li>
+                    <li><a href="legal.html#cookies">Política de Cookies</a></li>
+                    <li><a href="admin.html">Acceso Administrador</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4>Boletín de Ingeniería</h4>
-                <p class="footer-desc" style="font-size: 0.9rem;">Recibe listas de precios mayoristas, alertas de
-                    firmware y fechas de certificación.</p>
-                <div class="newsletter">
+                <h4>Atención y Reclamaciones</h4>
+                <p class="footer-desc" style="font-size: 0.88rem;margin-bottom:0.85rem;">Recibe alertas de stock y firmware o accede a nuestro Libro de Reclamaciones Virtual (INDECOPI).</p>
+                <div class="newsletter" style="margin-bottom:1rem">
                     <form onsubmit="subscribeNewsletter(event)">
                         <input type="email" id="newsletter-email" placeholder="Correo corporativo" required>
                         <button type="submit" class="btn-subscribe">Suscribirse</button>
                     </form>
                 </div>
+                <a href="reclamaciones.html" class="claims-footer-btn">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span><strong>Libro de Reclamaciones</strong><small>Virtual · Ley N° 29571 INDECOPI</small></span>
+                </a>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container">
-                &copy; 2026 Vigilix Security Distribution. Todos los derechos reservados. | Seguridad Electrónica B2B y
-                Tienda Online.
+                &copy; 2026 Vigilix Security Distribution S.A.C. (RUC 20601234567). Todos los derechos reservados. |
+                <a href="legal.html#privacidad" style="color:var(--accent-cyan)">Privacidad</a> ·
+                <a href="legal.html#terminos" style="color:var(--accent-cyan)">Términos</a> ·
+                <a href="reclamaciones.html" style="color:var(--accent-amber)">Libro de Reclamaciones</a>
             </div>
         </div>
     </footer>
@@ -617,13 +771,12 @@
 
         <div class="chat-body" id="chat-body">
             <div class="chat-msg bot">
-                ¡Hola! Soy el asistente de <strong>Vigilix</strong>. Explora nuestros 30 productos o consulta sobre
-                <strong>Tarjeta, Yape y Plin</strong>.
+                ¡Hola! Soy el asistente de <strong>Vigilix</strong>. Explora nuestros <strong>68 productos</strong> (CCTV, Incendios, Intrusión/Alarmas, Acceso, Redes y Licencias VMS):
                 <div class="chat-quick-btns">
                     <button type="button" class="chat-chip" onclick="sendQuickChat('Videovigilancia')"><i class="fa-solid fa-video"></i> Videovigilancia</button>
+                    <button type="button" class="chat-chip" onclick="sendQuickChat('Alarmas antirrobo e intrusión DSC AJAX')"><i class="fa-solid fa-shield-halved"></i> Intrusión / Alarmas</button>
                     <button type="button" class="chat-chip" onclick="sendQuickChat('Detección de incendios')"><i class="fa-solid fa-fire-extinguisher"></i> Incendios</button>
-                    <button type="button" class="chat-chip" onclick="sendQuickChat('Control de acceso')"><i class="fa-solid fa-fingerprint"></i> Acceso</button>
-                    <button type="button" class="chat-chip" onclick="sendQuickChat('Redes y energía')"><i class="fa-solid fa-network-wired"></i> Redes</button>
+                    <button type="button" class="chat-chip" onclick="sendQuickChat('Licencias VMS HikCentral Dahua')"><i class="fa-solid fa-key"></i> Licencias VMS</button>
                     <button type="button" class="chat-chip" onclick="sendQuickChat('Métodos de pago')"><i class="fa-solid fa-credit-card"></i> Pagos</button>
                 </div>
             </div>
@@ -635,12 +788,13 @@
         </form>
     </div>
 
-    <script src="js/productos.js?v=20261124-10"></script>
-    <script src="js/commerce.js?v=20261124-10"></script>
-    <script src="js/ui.js?v=20261124-10"></script>
-    <script src="js/herramientas.js?v=20261124-10"></script>
-    <script src="js/home.js?v=20261124-11"></script>
-    <script src="js/asistente.js?v=20261124-11"></script>
+    <script src="js/productos.js?v=20261129-32"></script>
+    <script src="js/commerce.js?v=20261129-32"></script>
+    <script src="js/auth.js?v=20261129-29"></script>
+    <script src="js/ui.js?v=20261129-21"></script>
+    <script src="js/herramientas.js?v=20261129-32"></script>
+    <script src="js/home.js?v=20261129-32"></script>
+    <script src="js/asistente.js?v=20261129-33"></script>
 </body>
 
 </html>

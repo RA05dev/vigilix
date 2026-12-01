@@ -1,48 +1,24 @@
 <?php
 declare(strict_types=1);
 
-ini_set('display_errors', '0');
-error_reporting(E_ALL);
-mysqli_report(MYSQLI_REPORT_OFF);
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
-
-function orderRespond(bool $success, string $message, int $status = 200, array $extra = []): void
-{
-    http_response_code($status);
-    echo json_encode(array_merge(['exito' => $success, 'mensaje' => $message], $extra), JSON_UNESCAPED_UNICODE);
-    exit;
-}
+require_once __DIR__ . '/api/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    orderRespond(false, 'Método no permitido.', 405);
+    apiJson(['exito' => false, 'mensaje' => 'Método no permitido.'], 405);
 }
 
-$configFile = __DIR__ . '/config.local.php';
-if (!is_file($configFile)) {
-    orderRespond(false, 'Conexión de pedidos aún no configurada.', 503);
-}
-
-$config = require $configFile;
-foreach (['host', 'user', 'pass', 'db'] as $requiredKey) {
-    if (!isset($config[$requiredKey]) || !is_string($config[$requiredKey])) {
-        orderRespond(false, 'Configuración de servidor incompleta.', 503);
-    }
-}
-
-$raw = file_get_contents('php://input');
-$order = json_decode($raw ?: '{}', true);
-if (!is_array($order)) {
-    orderRespond(false, 'Formato de pedido inválido.', 400);
-}
+$conn = apiConnect();
+$user = apiCurrentUser($conn);
+$order = apiReadJsonBody();
 
 $orderCode = trim((string)($order['id'] ?? ''));
 $shipping = is_array($order['shipping'] ?? null) ? $order['shipping'] : [];
 $items = is_array($order['items'] ?? null) ? $order['items'] : [];
+$simOutcome = strtolower(trim((string)($order['simulationOutcome'] ?? '')));
 
-$clienteNombre = trim((string)($shipping['name'] ?? ''));
-$clienteCelular = trim((string)($shipping['phone'] ?? ''));
-$clienteCorreo = trim((string)($shipping['email'] ?? ''));
+$clienteNombre = trim((string)($shipping['name'] ?? ($user['nombre'] ?? '')));
+$clienteCelular = trim((string)($shipping['phone'] ?? ($user['celular'] ?? '')));
+$clienteCorreo = strtolower(trim((string)($shipping['email'] ?? ($user['correo'] ?? ''))));
 $metodoEntrega = trim((string)($shipping['deliveryMethod'] ?? 'delivery-lima'));
 $direccion = trim((string)($shipping['address'] ?? ''));
 $distrito = trim((string)($shipping['district'] ?? ''));
@@ -50,24 +26,67 @@ $referencia = trim((string)($shipping['reference'] ?? ''));
 
 $metodoPago = trim((string)($order['paymentMethod'] ?? 'cash-on-delivery'));
 $detallePago = trim((string)($order['paymentDetail'] ?? ''));
-$estado = trim((string)($order['status'] ?? 'pending-confirmation'));
 $cupon = trim((string)($order['coupon'] ?? ''));
 
 $subtotal = max(0.0, (float)($order['subtotal'] ?? 0));
 $descuento = max(0.0, (float)($order['discount'] ?? 0));
 $costoEnvio = max(0.0, (float)($order['shippingCost'] ?? 0));
 $total = max(0.0, (float)($order['total'] ?? 0));
+$usuarioId = $user ? (int)$user['id'] : null;
 
 if ($orderCode === '' || $clienteNombre === '' || $clienteCelular === '' || !filter_var($clienteCorreo, FILTER_VALIDATE_EMAIL) || empty($items)) {
-    orderRespond(false, 'Faltan datos obligatorios del pedido.', 422);
+    $conn->close();
+    apiJson(['exito' => false, 'mensaje' => 'Faltan datos obligatorios del pedido.'], 422);
 }
 
-// Sanitizar resumen de ítems (nunca guardar datos sensibles de tarjeta)
+// Simulación de pago rechazado: no registra pedido ni descuenta stock
+if ($metodoPago !== 'cash-on-delivery' && $simOutcome === 'rejected') {
+    $conn->close();
+    apiJson([
+        'exito' => false,
+        'rechazado' => true,
+        'mensaje' => 'Operación rechazada por la entidad financiera (simulación). No se realizó ningún cobro ni descuento de stock. Puedes reintentar o elegir otro método.'
+    ], 402);
+}
+
+// Determinar estado canónico según método de pago y escenario simulado
+if ($metodoPago === 'cash-on-delivery') {
+    $estado = 'pending-confirmation';
+} elseif ($simOutcome === 'pending') {
+    $estado = 'pending-confirmation';
+} elseif ($simOutcome === 'approved') {
+    $estado = 'paid';
+} else {
+    $estado = $metodoPago === 'tarjeta' ? 'paid' : 'pending-confirmation';
+}
+
+// Idempotencia: evitar guardar dos veces el mismo código de pedido
+$dupStmt = $conn->prepare('SELECT id, codigo_pedido, estado FROM pedidos WHERE codigo_pedido = ? LIMIT 1');
+if ($dupStmt) {
+    $dupStmt->bind_param('s', $orderCode);
+    $dupStmt->execute();
+    $dupRes = $dupStmt->get_result();
+    $existing = $dupRes ? $dupRes->fetch_assoc() : null;
+    $dupStmt->close();
+    if ($existing) {
+        $conn->close();
+        apiJson([
+            'exito' => true,
+            'duplicado' => true,
+            'server_verified' => true,
+            'mensaje' => 'El pedido ya había sido registrado anteriormente.',
+            'id_registro' => (int)$existing['id'],
+            'codigo_pedido' => (string)$existing['codigo_pedido'],
+            'estado' => (string)$existing['estado'],
+        ], 200);
+    }
+}
+
 $safeItems = [];
 foreach (array_slice($items, 0, 50) as $it) {
     if (!is_array($it)) continue;
     $safeItems[] = [
-        'sku' => substr((string)($it['sku'] ?? ''), 0, 40),
+        'sku' => substr((string)($it['sku'] ?? ''), 0, 50),
         'name' => substr((string)($it['name'] ?? ''), 0, 140),
         'qty' => max(1, (int)($it['quantity'] ?? 1)),
         'price' => max(0.0, (float)($it['price'] ?? 0)),
@@ -76,49 +95,39 @@ foreach (array_slice($items, 0, 50) as $it) {
 }
 $itemsJson = json_encode($safeItems, JSON_UNESCAPED_UNICODE);
 
-$conn = @new mysqli($config['host'], $config['user'], $config['pass'], $config['db']);
-if ($conn->connect_errno) {
-    error_log('Vigilix pedidos MySQL error: ' . $conn->connect_error);
-    orderRespond(false, 'No se pudo conectar con la base de datos.', 503);
+// Validar disponibilidad real de stock antes de guardar el pedido
+$checkStock = $conn->prepare('SELECT name, stock FROM productos WHERE sku = ? LIMIT 1');
+if ($checkStock) {
+    foreach ($safeItems as $it) {
+        $checkStock->bind_param('s', $it['sku']);
+        $checkStock->execute();
+        $stRes = $checkStock->get_result();
+        $row = $stRes ? $stRes->fetch_assoc() : null;
+        if ($row && (int)$row['stock'] < $it['qty']) {
+            $avail = (int)$row['stock'];
+            $pName = (string)$row['name'];
+            $checkStock->close();
+            $conn->close();
+            apiJson([
+                'exito' => false,
+                'mensaje' => "Stock insuficiente para {$pName} (disponible: {$avail}, solicitado: {$it['qty']}). Ajusta la cantidad en tu carrito."
+            ], 409);
+        }
+    }
+    $checkStock->close();
 }
-$conn->set_charset('utf8mb4');
 
-$createTableSql = <<<SQL
-CREATE TABLE IF NOT EXISTS pedidos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    codigo_pedido VARCHAR(40) NOT NULL UNIQUE,
-    cliente_nombre VARCHAR(150) NOT NULL,
-    cliente_celular VARCHAR(30) NOT NULL,
-    cliente_correo VARCHAR(150) NOT NULL,
-    metodo_entrega VARCHAR(40) NOT NULL,
-    direccion VARCHAR(255) DEFAULT '',
-    distrito VARCHAR(120) DEFAULT '',
-    referencia VARCHAR(255) DEFAULT '',
-    metodo_pago VARCHAR(40) NOT NULL,
-    detalle_pago VARCHAR(255) DEFAULT '',
-    cupon VARCHAR(40) DEFAULT '',
-    subtotal DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    descuento DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    costo_envio DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    estado VARCHAR(40) NOT NULL DEFAULT 'pending-confirmation',
-    items_json TEXT NOT NULL,
-    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-SQL;
-
-$conn->query($createTableSql);
-
-$sql = 'INSERT INTO pedidos (codigo_pedido, cliente_nombre, cliente_celular, cliente_correo, metodo_entrega, direccion, distrito, referencia, metodo_pago, detalle_pago, cupon, subtotal, descuento, costo_envio, total, estado, items_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+$sql = 'INSERT INTO pedidos (usuario_id, codigo_pedido, cliente_nombre, cliente_celular, cliente_correo, metodo_entrega, direccion, distrito, referencia, metodo_pago, detalle_pago, cupon, subtotal, descuento, costo_envio, total, estado, items_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 $stmt = $conn->prepare($sql);
 if (!$stmt) {
     error_log('Vigilix pedidos prepare error: ' . $conn->error);
     $conn->close();
-    orderRespond(false, 'No se pudo preparar el registro del pedido.', 500);
+    apiJson(['exito' => false, 'mensaje' => 'No se pudo preparar el registro del pedido.'], 500);
 }
 
 $stmt->bind_param(
-    'sssssssssssddddss',
+    'isssssssssssddddss',
+    $usuarioId,
     $orderCode,
     $clienteNombre,
     $clienteCelular,
@@ -142,11 +151,30 @@ if (!$stmt->execute()) {
     error_log('Vigilix pedidos insert error: ' . $stmt->error);
     $stmt->close();
     $conn->close();
-    orderRespond(false, 'No se pudo guardar el pedido en el servidor.', 500);
+    apiJson(['exito' => false, 'mensaje' => 'No se pudo guardar el pedido en el servidor.'], 500);
 }
 
-$insertId = $stmt->insert_id;
+$insertId = (int)$stmt->insert_id;
 $stmt->close();
-$conn->close();
 
-orderRespond(true, 'Pedido registrado correctamente.', 201, ['id_registro' => $insertId, 'codigo_pedido' => $orderCode]);
+// Descontar stock automáticamente de la tabla productos (solo para pedidos confirmados o pendientes válidos)
+if (in_array($estado, ['paid', 'pending-confirmation'], true)) {
+    $stockStmt = $conn->prepare("UPDATE productos SET stock = GREATEST(0, stock - ?) WHERE sku = ?");
+    if ($stockStmt) {
+        foreach ($safeItems as $it) {
+            $stockStmt->bind_param('is', $it['qty'], $it['sku']);
+            $stockStmt->execute();
+        }
+        $stockStmt->close();
+    }
+}
+
+$conn->close();
+apiJson([
+    'exito' => true,
+    'server_verified' => true,
+    'mensaje' => 'Pedido registrado y verificado en servidor.',
+    'id_registro' => $insertId,
+    'codigo_pedido' => $orderCode,
+    'estado' => $estado,
+], 201);

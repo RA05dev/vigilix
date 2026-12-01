@@ -163,7 +163,7 @@
             </div>
             <div class="drawer-actions">
                 <a href="carrito.html" class="btn-outline drawer-btn">Ver carrito completo</a>
-                <a href="checkout/envio.html" class="btn-primary drawer-btn" onclick="VigilixCommerce.trackCartEvent('begin_checkout')">Ir a pagar →</a>
+                <a href="${window.VigilixAuth && !window.VigilixAuth.isLoggedIn() ? 'cuenta.html?next=checkout%2Fenvio.html&motivo=compra' : 'checkout/envio.html'}" class="btn-primary drawer-btn" onclick="VigilixCommerce.trackCartEvent('begin_checkout')">Ir a pagar →</a>
             </div>
         `;
     }
@@ -215,9 +215,160 @@
         renderCartDrawer();
     });
 
+    function renderPromoBar() {
+        if (!commerce || !commerce.getPromoBar) return;
+        const header = document.querySelector('header');
+        if (!header) return;
+        const promo = commerce.getPromoBar();
+        let bar = document.getElementById('vx-promo-strip');
+        if (!promo || !promo.enabled || !promo.text || sessionStorage.getItem('vx_promo_closed') === '1') {
+            if (bar) bar.remove();
+            return;
+        }
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'vx-promo-strip';
+            bar.className = 'promo-strip';
+            header.insertAdjacentElement('afterend', bar);
+        }
+        const cta = promo.cta_text
+            ? `<a class="promo-cta" href="${commerce.escapeHtml(promo.cta_url || 'index.html#equipos')}">${commerce.escapeHtml(promo.cta_text)} →</a>`
+            : '';
+        bar.innerHTML = `
+            <div class="container promo-strip-inner">
+                <span><i class="fa-solid fa-bolt"></i> ${commerce.escapeHtml(promo.text)}</span>
+                <div class="promo-strip-actions">
+                    ${cta}
+                    <button type="button" class="promo-close" aria-label="Cerrar anuncio">×</button>
+                </div>
+            </div>
+        `;
+        bar.querySelector('.promo-close').addEventListener('click', () => {
+            sessionStorage.setItem('vx_promo_closed', '1');
+            bar.remove();
+        });
+    }
+
+    function renderCookieBanner() {
+        try {
+            if (localStorage.getItem('vigilix_cookie_consent_v1')) return;
+        } catch (e) { return; }
+        if (document.getElementById('vx-cookie-banner')) return;
+
+        const banner = document.createElement('div');
+        banner.id = 'vx-cookie-banner';
+        banner.className = 'cookie-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Aviso de cookies y privacidad');
+        banner.innerHTML = `
+            <div class="cookie-banner-text">
+                <strong><i class="fa-solid fa-cookie-bite"></i> Privacidad y Cookies (Ley N° 29733)</strong>
+                <span>Usamos cookies esenciales y analítica (GA4/GTM) para guardar tu carrito y mejorar tu experiencia. Consulta nuestra <a href="legal.html#privacidad">Política de Protección de Datos</a>.</span>
+            </div>
+            <div class="cookie-banner-actions">
+                <button type="button" class="cookie-btn-sec" data-cookie-choice="essential">Solo esenciales</button>
+                <button type="button" class="cookie-btn-pri" data-cookie-choice="all">Aceptar todas</button>
+            </div>
+        `;
+        banner.querySelectorAll('[data-cookie-choice]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const choice = btn.dataset.cookieChoice;
+                try {
+                    localStorage.setItem('vigilix_cookie_consent_v1', JSON.stringify({ choice, at: new Date().toISOString() }));
+                } catch (e) {}
+                if (commerce && commerce.trackEvent) {
+                    commerce.trackEvent('preferencia_cookies', { opcion_cookies: choice });
+                }
+                banner.remove();
+            });
+        });
+        document.body.appendChild(banner);
+    }
+
+    function formatWaDisplay(waDigits) {
+        const d = String(waDigits || '51987654321').replace(/\D/g, '');
+        if (d.length === 11 && d.startsWith('51')) {
+            return `+51 ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
+        }
+        return `+${d}`;
+    }
+
+    function applySiteContact() {
+        if (!commerce || !commerce.getSiteContact) return;
+        const c = commerce.getSiteContact();
+        const waDisp = formatWaDisplay(c.whatsapp);
+        const waHref = commerce.whatsappUrl('Hola Vigilix, deseo información sobre equipos o proyectos de seguridad.');
+        const telHref = `tel:+${String(c.telefono || '').replace(/\D/g, '')}`;
+
+        document.querySelectorAll('[data-contact-wa]').forEach(el => {
+            if (el.tagName === 'A') el.href = waHref;
+            const suffix = el.dataset.contactWaSuffix || '';
+            if (el.dataset.contactWa !== 'href-only') {
+                const icon = el.querySelector('i');
+                if (icon) el.innerHTML = `${icon.outerHTML} ${commerce.escapeHtml(waDisp)}${suffix}`;
+                else el.textContent = `${waDisp}${suffix}`;
+            }
+        });
+        document.querySelectorAll('[data-contact-email]').forEach(el => {
+            if (el.tagName === 'A') el.href = `mailto:${c.correo}`;
+            if (el.dataset.contactEmail !== 'href-only') {
+                const icon = el.querySelector('i');
+                if (icon) el.innerHTML = `${icon.outerHTML} ${commerce.escapeHtml(c.correo)}`;
+                else el.textContent = c.correo;
+            }
+        });
+        document.querySelectorAll('[data-contact-phone]').forEach(el => {
+            if (el.tagName === 'A') el.href = telHref;
+            el.textContent = c.telefono;
+        });
+        document.querySelectorAll('[data-contact-address]').forEach(el => {
+            el.textContent = c.direccion;
+        });
+        document.querySelectorAll('[data-contact-schedule]').forEach(el => {
+            el.textContent = c.horario;
+        });
+        document.querySelectorAll('[data-contact-ruc]').forEach(el => {
+            el.textContent = c.ruc;
+        });
+        document.querySelectorAll('[data-contact-company]').forEach(el => {
+            el.textContent = c.empresa;
+        });
+        const waFooter = document.getElementById('footer-whatsapp-link');
+        if (waFooter) waFooter.href = commerce.whatsappUrl('Hola Vigilix, deseo asesoría B2B sobre equipos de seguridad electrónica.');
+
+        const waFloat = document.getElementById('vx-floating-wa');
+        if (waFloat) waFloat.href = commerce.whatsappUrl('Hola Vigilix, necesito asesoría comercial sobre sus equipos de seguridad.');
+    }
+
+    function renderFloatingWhatsApp() {
+        if (!commerce || document.getElementById('vx-floating-wa')) return;
+        const a = document.createElement('a');
+        a.id = 'vx-floating-wa';
+        a.className = 'floating-wa-btn';
+        a.href = commerce.whatsappUrl('Hola Vigilix, necesito asesoría comercial sobre sus equipos de seguridad.');
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.title = 'Escríbenos por WhatsApp';
+        a.setAttribute('aria-label', 'Contactar por WhatsApp');
+        a.innerHTML = '<i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>';
+        a.addEventListener('click', () => {
+            commerce.trackEvent('contacto_whatsapp', { ubicacion: 'boton_flotante', sku: '', numero_pedido: '' });
+        });
+        document.body.appendChild(a);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         updateCartCounters(false);
         setupMobileMenu();
+        renderPromoBar();
+        renderFloatingWhatsApp();
+        applySiteContact();
+        renderCookieBanner();
+    });
+
+    window.addEventListener('vigilix:catalog-synced', () => {
+        renderPromoBar();
+        applySiteContact();
     });
 
     window.VigilixUI = {

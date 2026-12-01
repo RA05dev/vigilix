@@ -11,24 +11,53 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="checkout.css?v=20261124-11">
+    <link rel="stylesheet" href="checkout.css?v=20261129-29">
 </head>
 
 <body data-checkout-page="gracias">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <header class="site-header no-print">
-        <div class="header-inner"><a class="brand" href="../index.html"><span>◆</span> VIGILIX</a></div>
+        <div class="header-inner">
+            <a class="brand" href="../index.html"><img src="../assets/logo-vigilix.svg" alt="" class="brand-emblem"><span>VIGIL<strong style="color:var(--cyan)">IX</strong></span></a>
+            <ol class="header-steps" aria-label="Progreso de compra">
+                <li class="done"><span class="step-num">✓</span>Carrito</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li class="done"><span class="step-num">✓</span>Envío</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li class="done"><span class="step-num">✓</span>Confirmado</li>
+            </ol>
+            <div class="header-actions">
+                <a class="back-link" href="../index.html">← Volver a la tienda</a>
+            </div>
+        </div>
     </header>
 
     <main class="checkout-shell">
-        <section id="success" class="panel success hidden">
-            <div class="no-print">
-                <div class="success-icon">✅</div>
-                <div class="eyebrow">Pedido registrado</div>
-                <h1>¡Gracias por elegir Vigilix!</h1>
-                <p class="muted" style="max-width:580px;margin:0 auto 14px">Hemos generado tu orden y tu constancia comercial. Puedes descargar tu comprobante o enviarlo directo por WhatsApp.</p>
-            </div>
+        <section id="success" class="thanks-layout hidden">
+            <aside class="panel thanks-sidebar no-print">
+                <div class="thanks-head">
+                    <div class="success-icon">✅</div>
+                    <div>
+                        <div class="eyebrow">Pedido registrado</div>
+                        <h1>¡Gracias por elegir Vigilix!</h1>
+                    </div>
+                </div>
+                <div id="order-sync-badge" class="sync-badge hidden"></div>
+                <p class="thanks-sub">Tu orden y constancia comercial ya están listas. Descárgalas o envíalas directo por WhatsApp.</p>
+
+                <p id="order-next-step" class="notice"><strong>Siguiente paso:</strong> nuestro equipo validará la disponibilidad y coordinará contigo la fecha de entrega o recojo.</p>
+
+                <div class="thanks-actions">
+                    <button type="button" id="download-receipt-btn" class="button button-primary">Descargar comprobante</button>
+                    <div class="thanks-actions-pair">
+                        <a id="order-track-btn" class="button button-secondary" href="../rastreo.html">Rastrear pedido</a>
+                        <button type="button" id="print-receipt-btn" class="button button-secondary">Imprimir / PDF</button>
+                    </div>
+                    <a id="order-whatsapp-btn" class="button button-wa-subtle" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+                    <a class="thanks-back-link" href="../index.html">← Volver a la tienda Vigilix</a>
+                </div>
+            </aside>
 
             <div class="receipt-sheet" id="receipt-printable">
                 <div class="receipt-top">
@@ -89,15 +118,6 @@
 
                 <p class="receipt-footnote">Constancia comercial de pedido online. El comprobante electrónico oficial SUNAT (Boleta o Factura) se emite y envía a tu correo al validar el pago y despacho.</p>
             </div>
-
-            <p id="order-next-step" class="notice no-print"><strong>Siguiente paso:</strong> nuestro equipo validará la disponibilidad y coordinará contigo la fecha de entrega o recojo.</p>
-
-            <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-                <button type="button" id="download-receipt-btn" class="button button-primary" style="max-width:250px">Descargar comprobante</button>
-                <button type="button" id="print-receipt-btn" class="button button-secondary">Imprimir / Guardar PDF</button>
-                <a id="order-whatsapp-btn" class="button button-whatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-                <a class="button button-secondary" href="../index.html">Volver a Vigilix</a>
-            </div>
         </section>
 
         <section id="missing" class="panel empty hidden">
@@ -107,9 +127,10 @@
         </section>
     </main>
 
-    <script src="../js/productos.js?v=20261124-11"></script>
-    <script src="../js/commerce.js?v=20261124-11"></script>
-    <script src="../js/checkout.js?v=20261124-11"></script>
+    <script src="../js/productos.js?v=20261129-32"></script>
+    <script src="../js/commerce.js?v=20261129-32"></script>
+    <script src="../js/auth.js?v=20261129-29"></script>
+    <script src="../js/checkout.js?v=20261129-29"></script>
 </body>
 
 </html>

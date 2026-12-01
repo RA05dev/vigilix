@@ -10,32 +10,32 @@
     <title>Carrito | Vigilix</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="checkout/checkout.css?v=20261124-10">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="checkout/checkout.css?v=20261129-29">
+    <link rel="stylesheet" href="css/asistente.css?v=20261129-36">
 </head>
 
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="index.html"><span>◆</span> VIGILIX</a>
-            <a class="back-link" href="index.html#equipos">← Seguir comprando</a>
+            <a class="brand" href="index.html"><img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span>VIGIL<strong style="color:var(--cyan)">IX</strong></span></a>
+            <ol class="header-steps" aria-label="Progreso de compra">
+                <li class="active"><span class="step-num">1</span>Carrito</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li><span class="step-num">2</span>Envío</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li><span class="step-num">3</span>Pago</li>
+            </ol>
+            <div class="header-actions">
+                <a class="back-link" href="cuenta.html" data-account-link>Ingresar</a>
+                <a class="back-link" href="index.html#equipos">← Seguir comprando</a>
+            </div>
         </div>
     </header>
 
     <main class="checkout-shell">
-        <div class="eyebrow">Compra online</div>
-        <h1>Tu carrito</h1>
-        <p class="lead">Revisa tus equipos, ajusta cantidades, aplica un cupón y continúa para elegir envío y pago con Tarjeta, Yape, Plin o contraentrega.</p>
-
-        <ol class="steps" aria-label="Progreso de compra">
-            <li class="active">1. Carrito</li>
-            <li>2. Envío</li>
-            <li>3. Pago y confirmación</li>
-        </ol>
-
-        <div id="cart-feedback" class="cart-feedback hidden" role="status"></div>
-
         <div id="cart-empty" class="panel empty hidden">
             <div class="icon">🛒</div>
             <h2>Tu carrito está vacío</h2>
@@ -44,27 +44,43 @@
         </div>
 
         <div id="cart-layout" class="hidden">
-            <div id="free-shipping-bar" class="free-shipping-bar"></div>
-
             <div class="layout">
-                <section class="panel" aria-labelledby="cart-title">
-                    <div class="panel-header-row">
-                        <h2 id="cart-title">Productos</h2>
-                        <span id="cart-items-count" class="count-pill">0 unidades</span>
+                <div class="checkout-main-col">
+                    <div class="checkout-page-heading">
+                        <div>
+                            <div class="eyebrow">Paso 1 de 3 · Compra online</div>
+                            <h1>Tu carrito</h1>
+                            <p class="lead">Revisa tus equipos, ajusta cantidades o aplica un cupón antes de pasar al envío.</p>
+                        </div>
                     </div>
-                    <div id="cart-items"></div>
-                    <div class="cart-actions-bar">
-                        <button type="button" id="quote-cart-btn" class="button button-secondary button-sm">
-                            Cotizar este carrito B2B
-                        </button>
-                        <button type="button" id="clear-cart-btn" class="button button-danger">
-                            Vaciar carrito
-                        </button>
-                    </div>
-                </section>
 
-                <aside class="panel" aria-labelledby="summary-title">
-                    <h2 id="summary-title">Resumen</h2>
+                    <div id="cart-auth-notice" class="notice hidden">
+                        <strong>Compra como invitado o con tu cuenta:</strong> continúa directo como invitado, o <a href="cuenta.html?next=checkout/envio.html&motivo=compra" style="color:var(--cyan);font-weight:700;text-decoration:underline">inicia sesión / crea cuenta</a> para autocompletar tus datos y guardar tu historial.
+                    </div>
+
+                    <div id="cart-feedback" class="cart-feedback hidden" role="status"></div>
+
+                    <div id="free-shipping-bar" class="free-shipping-bar"></div>
+
+                    <section class="panel" aria-labelledby="cart-title">
+                        <div class="panel-header-row">
+                            <h2 id="cart-title">Productos</h2>
+                            <span id="cart-items-count" class="count-pill">0 unidades</span>
+                        </div>
+                        <div id="cart-items"></div>
+                        <div class="cart-actions-bar">
+                            <button type="button" id="quote-cart-btn" class="button button-secondary button-sm">
+                                Cotizar este carrito B2B
+                            </button>
+                            <button type="button" id="clear-cart-btn" class="button button-danger">
+                                Vaciar carrito
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="panel sticky-summary" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Resumen de compra</h2>
 
                     <form id="coupon-form" class="coupon-box">
                         <label for="coupon-input">¿Tienes un cupón? (Ej. VIGILIX10)</label>
@@ -92,6 +108,13 @@
                     </div>
 
                     <a class="button button-primary" id="continue-button" href="checkout/envio.html">Continuar al envío →</a>
+                    <a class="button button-secondary hidden" id="cart-login-checkout-btn" href="cuenta.html?next=checkout/envio.html&motivo=compra" style="margin-top:8px;width:100%">Iniciar sesión y continuar</a>
+
+                    <div class="gateway-trust-list">
+                        <span>🔒 Compra protegida con cifrado SSL</span>
+                        <span>🧾 Boleta o Factura electrónica</span>
+                        <span>🛡️ Garantía y soporte oficial Vigilix</span>
+                    </div>
                 </aside>
             </div>
         </div>
@@ -102,9 +125,11 @@
         </section>
     </main>
 
-    <script src="js/productos.js?v=20261124-10"></script>
-    <script src="js/commerce.js?v=20261124-10"></script>
-    <script src="js/carrito.js?v=20261124-10"></script>
+    <script src="js/productos.js?v=20261129-32"></script>
+    <script src="js/commerce.js?v=20261129-32"></script>
+    <script src="js/auth.js?v=20261129-29"></script>
+    <script src="js/carrito.js?v=20261129-19"></script>
+    <script src="js/asistente.js?v=20261129-36"></script>
 </body>
 
 </html>

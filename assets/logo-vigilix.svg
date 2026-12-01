@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Vigilix Emblem">
+  <defs>
+    <linearGradient id="vxShieldGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#ff9f43"/>
+    </linearGradient>
+    <linearGradient id="vxInnerGrad" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#142238"/>
+      <stop offset="100%" stop-color="#090f19"/>
+    </linearGradient>
+    <radialGradient id="vxIrisGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="65%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0b1526"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer hexagonal tactical shield -->
+  <path d="M24 3L41 10.5V23.2C41 33.4 33.7 41.5 24 45C14.3 41.5 7 33.4 7 23.2V10.5L24 3Z" fill="url(#vxInnerGrad)" stroke="url(#vxShieldGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Inner geometric V-shield accent -->
+  <path d="M24 7.2L37 13V22.8C37 30.8 31.3 37.3 24 40.2C16.7 37.3 11 30.8 11 22.8V13L24 7.2Z" stroke="rgba(0,242,254,0.22)" stroke-width="1"/>
+  <!-- Precision optical eye / surveillance lens -->
+  <path d="M13.5 22.5C16.2 17.6 19.9 15.2 24 15.2C28.1 15.2 31.8 17.6 34.5 22.5C31.8 27.4 28.1 29.8 24 29.8C19.9 29.8 16.2 27.4 13.5 22.5Z" fill="#07101c" stroke="#00f2fe" stroke-width="1.65" stroke-linejoin="round"/>
+  <!-- Lens iris -->
+  <circle cx="24" cy="22.5" r="4.6" fill="url(#vxIrisGlow)" stroke="#e0f2fe" stroke-width="0.9"/>
+  <circle cx="24" cy="22.5" r="1.8" fill="#07101c"/>
+  <circle cx="25.6" cy="21" r="0.95" fill="#ffffff"/>
+  <!-- Amber precision V-chevron below lens -->
+  <path d="M18.5 31.2L24 35.6L29.5 31.2" stroke="#ff9f43" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

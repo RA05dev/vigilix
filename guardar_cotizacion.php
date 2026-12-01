@@ -1,71 +1,79 @@
 <?php
 declare(strict_types=1);
 
-ini_set('display_errors', '0');
-error_reporting(E_ALL);
-mysqli_report(MYSQLI_REPORT_OFF);
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
+require_once __DIR__ . '/api/db.php';
 
-function respond(bool $success, string $message, int $status = 200, array $extra = [])
-{
-    http_response_code($status);
-    echo json_encode(array_merge(['exito' => $success, 'mensaje' => $message], $extra), JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') respond(false, 'Método no permitido.', 405);
-
-$configFile = __DIR__ . '/config.local.php';
-if (!is_file($configFile)) respond(false, 'La conexión de cotizaciones aún no está configurada.', 503);
-
-$config = require $configFile;
-foreach (['host', 'user', 'pass', 'db'] as $requiredKey) {
-    if (!isset($config[$requiredKey]) || !is_string($config[$requiredKey])) respond(false, 'La configuración del servidor está incompleta.', 503);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    apiJson(['exito' => false, 'mensaje' => 'Método no permitido.'], 405);
 }
 
 $fields = [
     'razon_social' => trim((string)($_POST['razon_social'] ?? '')),
     'ruc_dni' => trim((string)($_POST['ruc_dni'] ?? '')),
-    'correo' => trim((string)($_POST['correo'] ?? '')),
+    'correo' => strtolower(trim((string)($_POST['correo'] ?? ''))),
     'telefono' => trim((string)($_POST['telefono'] ?? '')),
     'solucion_proyecto' => trim((string)($_POST['solucion_proyecto'] ?? '')),
     'descripcion' => trim((string)($_POST['descripcion'] ?? '')),
 ];
 
-if ($fields['razon_social'] === '' || $fields['ruc_dni'] === '' || $fields['telefono'] === '' || $fields['descripcion'] === '') respond(false, 'Completa todos los campos obligatorios.', 422);
-if (!filter_var($fields['correo'], FILTER_VALIDATE_EMAIL)) respond(false, 'Ingresa un correo válido.', 422);
+if ($fields['razon_social'] === '' || $fields['ruc_dni'] === '' || $fields['telefono'] === '' || $fields['descripcion'] === '') {
+    apiJson(['exito' => false, 'mensaje' => 'Completa todos los campos obligatorios.'], 422);
+}
+if (!filter_var($fields['correo'], FILTER_VALIDATE_EMAIL)) {
+    apiJson(['exito' => false, 'mensaje' => 'Ingresa un correo válido.'], 422);
+}
 foreach ($fields as $value) {
-    if (mb_strlen($value) > 2000) respond(false, 'Uno de los campos supera el tamaño permitido.', 422);
+    if (mb_strlen($value) > 2000) {
+        apiJson(['exito' => false, 'mensaje' => 'Uno de los campos supera el tamaño permitido.'], 422);
+    }
 }
 
 $totalEstimado = filter_var($_POST['total_estimado'] ?? 0, FILTER_VALIDATE_FLOAT);
 $totalEstimado = $totalEstimado === false ? 0.0 : max(0.0, (float)$totalEstimado);
 
-$conn = @new mysqli($config['host'], $config['user'], $config['pass'], $config['db']);
-if ($conn->connect_errno) {
-    error_log('Vigilix MySQL connection error: ' . $conn->connect_error);
-    respond(false, 'No se pudo registrar la cotización en este momento.', 503);
-}
-$conn->set_charset('utf8mb4');
+$conn = apiConnect();
+$user = apiCurrentUser($conn);
+$usuarioId = $user ? (int)$user['id'] : null;
+$codigo = 'COT-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
+$estado = 'recibida';
 
-$sql = 'INSERT INTO cotizar (razon_social, ruc_dni, correo, telefono, solucion_proyecto, descripcion, total_estimado) VALUES (?, ?, ?, ?, ?, ?, ?)';
+$sql = 'INSERT INTO cotizar (codigo_cotizacion, usuario_id, razon_social, ruc_dni, correo, telefono, solucion_proyecto, descripcion, total_estimado, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 $stmt = $conn->prepare($sql);
 if (!$stmt) {
-    error_log('Vigilix prepare error: ' . $conn->error);
+    error_log('Vigilix cotizar prepare error: ' . $conn->error);
     $conn->close();
-    respond(false, 'No se pudo registrar la cotización en este momento.', 500);
+    apiJson(['exito' => false, 'mensaje' => 'No se pudo registrar la cotización en este momento.'], 500);
 }
 
-$stmt->bind_param('ssssssd', $fields['razon_social'], $fields['ruc_dni'], $fields['correo'], $fields['telefono'], $fields['solucion_proyecto'], $fields['descripcion'], $totalEstimado);
+$stmt->bind_param(
+    'sissssssds',
+    $codigo,
+    $usuarioId,
+    $fields['razon_social'],
+    $fields['ruc_dni'],
+    $fields['correo'],
+    $fields['telefono'],
+    $fields['solucion_proyecto'],
+    $fields['descripcion'],
+    $totalEstimado,
+    $estado
+);
+
 if (!$stmt->execute()) {
-    error_log('Vigilix insert error: ' . $stmt->error);
+    error_log('Vigilix cotizar insert error: ' . $stmt->error);
     $stmt->close();
     $conn->close();
-    respond(false, 'No se pudo registrar la cotización en este momento.', 500);
+    apiJson(['exito' => false, 'mensaje' => 'No se pudo registrar la cotización en este momento.'], 500);
 }
 
-$insertId = $stmt->insert_id;
+$insertId = (int)$stmt->insert_id;
 $stmt->close();
 $conn->close();
-respond(true, 'Cotización guardada con éxito.', 201, ['id_generado' => $insertId]);
+
+apiJson([
+    'exito' => true,
+    'mensaje' => 'Cotización B2B registrada con código de seguimiento.',
+    'id_generado' => $insertId,
+    'codigo_cotizacion' => $codigo,
+    'estado' => $estado,
+], 201);

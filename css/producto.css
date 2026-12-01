@@ -1,46 +1,46 @@
 .product-page {
-    padding: 3rem 0 4.5rem;
+    padding: 1.6rem 0 3rem;
 }
 
 .breadcrumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.5rem;
     align-items: center;
     color: var(--text-secondary);
-    font-size: 0.88rem;
-    margin-bottom: 1.8rem;
+    font-size: 0.84rem;
+    margin-bottom: 1.15rem;
 }
 
 .breadcrumbs a:hover { color: var(--accent-cyan); }
 
 .product-layout {
     display: grid;
-    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
-    gap: 3.2rem;
+    grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.12fr);
+    gap: 2.2rem;
     align-items: start;
 }
 
 .product-gallery {
     position: sticky;
-    top: 108px;
+    top: 84px;
 }
 
 .product-main-image {
     position: relative;
-    min-height: 440px;
-    padding: 1.5rem;
+    min-height: 310px;
+    padding: 1.15rem;
     display: grid;
     place-items: center;
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
     background: radial-gradient(circle at 50% 35%, #1d3557 0, #0a0f16 74%);
 }
 
 .product-main-image img {
     width: 100%;
-    max-height: 410px;
+    max-height: 280px;
     object-fit: contain;
 }
 
@@ -64,38 +64,63 @@
 .product-info .badge-tech { margin-bottom: 0.9rem; }
 
 .product-info h1 {
-    font: 700 clamp(2.1rem, 4.4vw, 3.4rem)/1.05 var(--font-tech);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.9rem;
+    font-family: var(--font-body);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.6rem;
 }
 
 .product-intro {
     color: var(--text-secondary);
-    font-size: 1.02rem;
-    max-width: 680px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    max-width: 640px;
 }
 
 .product-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem 1.4rem;
+    gap: 0.5rem 1.2rem;
     color: var(--text-secondary);
-    font-size: 0.88rem;
-    margin: 1rem 0;
+    font-size: 0.84rem;
+    margin: 0.75rem 0;
 }
 
 .product-meta strong { color: var(--text-primary); }
 
 .product-price-box {
     border-block: 1px solid var(--border-color);
-    padding: 1.25rem 0;
-    margin: 1.3rem 0;
+    padding: 0.9rem 0;
+    margin: 0.9rem 0;
 }
 
 .product-price {
     color: var(--accent-cyan);
-    font: 700 2.85rem var(--font-tech);
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.detail-old-price {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.detail-off-pill {
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 5px;
+    align-self: center;
 }
 
 .product-price-note {
@@ -183,20 +208,51 @@
     padding: 0 1.2rem;
 }
 
+.product-secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+}
+
+.btn-fav-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0.78rem 1rem;
+    border-radius: 6px;
+    background: rgba(251, 113, 133, 0.08);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    color: #fda4af;
+    font-family: var(--font-tech);
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-fav-inline:hover,
+.btn-fav-inline.is-fav {
+    background: #fb7185;
+    color: #0b0f17;
+}
+
 .btn-whatsapp-inline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 0.78rem 1.2rem;
-    margin-top: 0.25rem;
+    padding: 0.78rem 1rem;
     border-radius: 6px;
     background: rgba(37, 211, 102, 0.12);
     border: 1px solid rgba(37, 211, 102, 0.5);
     color: #86efac;
     font-family: var(--font-tech);
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     text-transform: uppercase;
     transition: all var(--transition);
@@ -236,7 +292,7 @@
 .commercial-benefit small { color: var(--text-secondary); }
 
 .product-section {
-    padding: 4.5rem 0;
+    padding: 2.5rem 0;
     border-top: 1px solid var(--border-color);
 }
 
@@ -245,11 +301,11 @@
 .detail-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.1rem;
+    gap: 0.9rem;
 }
 
 .detail-card {
-    padding: 1.4rem;
+    padding: 1rem 1.1rem;
     border: 1px solid var(--border-color);
     background: var(--bg-card-inner);
     border-radius: 9px;
@@ -257,25 +313,24 @@
 
 .detail-card i {
     color: var(--accent-cyan);
-    font-size: 1.55rem;
-    margin-bottom: 0.9rem;
+    font-size: 1.2rem;
+    margin-bottom: 0.55rem;
 }
 
 .detail-card h3 {
-    font: 700 1.2rem/1.2 var(--font-tech);
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
+    font: 600 0.92rem/1.3 var(--font-body);
+    margin-bottom: 0.3rem;
 }
 
 .detail-card p {
     color: var(--text-secondary);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
 }
 
 .spec-layout {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
-    gap: 3rem;
+    gap: 2.2rem;
 }
 
 .spec-table {
@@ -285,11 +340,12 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
+    font-size: 0.88rem;
 }
 
 .spec-table th,
 .spec-table td {
-    padding: 0.95rem 1.1rem;
+    padding: 0.7rem 0.95rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
 }
@@ -303,13 +359,13 @@
 .steps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: 0.9rem;
     counter-reset: setup;
 }
 
 .setup-step {
     position: relative;
-    padding: 1.4rem;
+    padding: 1rem 1.1rem;
     border: 1px solid var(--border-color);
     border-radius: 9px;
     background: var(--bg-card-inner);
@@ -320,18 +376,18 @@
     content: counter(setup);
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     color: var(--bg-base);
     background: var(--accent-cyan);
+    font-size: 0.84rem;
     font-weight: 800;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.65rem;
 }
 
 .setup-step h3 {
-    font: 700 1.2rem var(--font-tech);
-    text-transform: uppercase;
+    font: 600 0.94rem var(--font-body);
 }
 
 .setup-step p {
@@ -412,6 +468,7 @@
     .product-main-image { min-height: 310px; }
     .purchase-row,
     .buy-actions,
+    .product-secondary-actions,
     .commercial-benefits,
     .a9-features,
     .detail-grid,

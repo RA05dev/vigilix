@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQHF4V39');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>Mi Cuenta | Vigilix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css?v=20261129-33">
+    <link rel="stylesheet" href="css/cuenta.css?v=20261129-31">
+</head>
+
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span class="brand-wordmark">VIGIL<strong>IX</strong><em>SECURITY</em></span></a>
+
+            <button type="button" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <a href="index.html#soluciones">Soluciones</a>
+                <a href="index.html#equipos">Productos</a>
+                <a href="index.html#licencias">Licencias</a>
+                <a href="index.html#soporte">Soporte</a>
+                <a href="index.html#cotizar" class="nav-cta">Cotizar</a>
+            </nav>
+
+            <div class="header-tools">
+                <a href="cuenta.html" class="account-link" data-account-link><i class="fa-regular fa-user"></i><span>Ingresar</span></a>
+                <a href="carrito.html" class="cart-wrapper" data-client-only title="Ir al carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <div class="cart-counter" id="cart-counter">0</div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="account-shell">
+        <div class="container">
+            <!-- Vista Sin Sesión (Login / Registro) -->
+            <section id="auth-guest-view" class="hidden">
+                <div id="auth-checkout-banner" class="auth-banner hidden">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Inicia sesión o crea tu cuenta en segundos para continuar con tu compra y hacer seguimiento a tu pedido.</span>
+                </div>
+
+                <div class="auth-card">
+                    <div class="auth-tabs">
+                        <button type="button" class="auth-tab active" data-auth-tab="login">Iniciar sesión</button>
+                        <button type="button" class="auth-tab" data-auth-tab="register">Crear cuenta</button>
+                    </div>
+
+                    <form id="login-form">
+                        <div class="auth-field">
+                            <label for="login-email">Correo electrónico</label>
+                            <input id="login-email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+                        </div>
+                        <div class="auth-field">
+                            <label for="login-password">Contraseña</label>
+                            <div class="password-wrap">
+                                <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+                                <button type="button" class="toggle-pass-btn" data-toggle-pass="login-password" aria-label="Mostrar u ocultar contraseña"><i class="fa-regular fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%">
+                            <i class="fa-solid fa-right-to-bracket"></i> Ingresar a mi cuenta
+                        </button>
+                        <p id="login-error" class="auth-error" role="alert"></p>
+                    </form>
+
+                    <form id="register-form" class="hidden">
+                        <div class="auth-field">
+                            <label for="reg-name">Nombre y apellido *</label>
+                            <input id="reg-name" type="text" autocomplete="name" required minlength="3" placeholder="Ej. Carlos Mendoza">
+                        </div>
+                        <div class="auth-field">
+                            <label for="reg-email">Correo electrónico *</label>
+                            <input id="reg-email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+                        </div>
+                        <div class="auth-field">
+                            <label for="reg-phone">Celular / WhatsApp *</label>
+                            <input id="reg-phone" type="tel" autocomplete="tel" required placeholder="999888777">
+                        </div>
+                        <div class="auth-field">
+                            <label for="reg-password">Contraseña (mín. 6 caracteres) *</label>
+                            <div class="password-wrap">
+                                <input id="reg-password" type="password" autocomplete="new-password" required minlength="6" placeholder="Crea una contraseña segura">
+                                <button type="button" class="toggle-pass-btn" data-toggle-pass="reg-password" aria-label="Mostrar u ocultar contraseña"><i class="fa-regular fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:var(--text-secondary);margin:0.4rem 0 1rem;cursor:pointer">
+                            <input type="checkbox" id="reg-consent" required style="width:auto;margin-top:3px;accent-color:var(--accent-cyan)">
+                            <span>Acepto la <a href="legal.html#privacidad" target="_blank" style="color:var(--accent-cyan);text-decoration:underline">Política de Protección de Datos (Ley N° 29733)</a> y los <a href="legal.html#terminos" target="_blank" style="color:var(--accent-cyan);text-decoration:underline">Términos y Condiciones</a>.</span>
+                        </label>
+                        <button type="submit" class="btn-primary" style="width:100%">
+                            <i class="fa-solid fa-user-plus"></i> Crear cuenta gratis
+                        </button>
+                        <p id="register-error" class="auth-error" role="alert"></p>
+                    </form>
+
+                    <p class="auth-note">Puedes explorar todo el catálogo libremente; tu cuenta protege tus pedidos, comprobantes y favoritos.</p>
+                </div>
+            </section>
+
+            <!-- Vista Con Sesión (Mi Cuenta) -->
+            <section id="auth-user-view" class="hidden">
+                <div class="account-header">
+                    <div>
+                        <span class="badge-tech" style="margin-bottom:0.5rem"><i class="fa-solid fa-user-shield"></i> <span id="user-role-badge">CLIENTE VIGILIX</span></span>
+                        <h1>Hola, <span id="user-greeting-name" style="color:var(--accent-cyan)"></span></h1>
+                    </div>
+                    <div class="account-header-actions">
+                        <a href="admin.html" class="btn-primary hidden" id="go-admin-btn" data-admin-only>
+                            <i class="fa-solid fa-gauge-high"></i> Ir al Panel de Administración
+                        </a>
+                        <a href="carrito.html" class="btn-outline" data-client-only>
+                            <i class="fa-solid fa-cart-shopping"></i> Ir al carrito
+                        </a>
+                        <button type="button" id="logout-btn" class="btn-outline" style="border-color:#fb7185;color:#fda4af">
+                            <i class="fa-solid fa-right-from-bracket"></i> Salir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="account-grid">
+                    <aside class="account-nav">
+                        <button type="button" class="account-nav-btn active" data-panel-tab="orders" data-client-only><i class="fa-solid fa-box-open"></i> <span>Mis pedidos</span> <span class="account-nav-badge" id="orders-count">0</span></button>
+                        <button type="button" class="account-nav-btn" data-panel-tab="quotes" data-client-only><i class="fa-solid fa-file-signature"></i> <span>Cotizaciones B2B</span> <span class="account-nav-badge" id="quotes-count">0</span></button>
+                        <button type="button" class="account-nav-btn" data-panel-tab="wishlist" data-client-only><i class="fa-solid fa-heart"></i> <span>Mis favoritos</span> <span class="account-nav-badge" id="fav-count">0</span></button>
+                        <button type="button" class="account-nav-btn" data-panel-tab="profile"><i class="fa-solid fa-id-card"></i> <span>Mis datos</span></button>
+                        <a href="admin.html" class="account-nav-btn hidden" data-admin-only style="color:var(--accent-amber)"><i class="fa-solid fa-gauge-high"></i> <span>Panel de Administración</span></a>
+                    </aside>
+
+                    <div>
+                        <section class="account-panel" data-panel="orders">
+                            <h2><i class="fa-solid fa-box-open"></i> Historial de pedidos</h2>
+                            <div id="user-orders-list" class="orders-list"></div>
+                        </section>
+
+                        <section class="account-panel hidden" data-panel="quotes">
+                            <h2><i class="fa-solid fa-file-signature"></i> Mis cotizaciones B2B</h2>
+                            <div id="user-quotes-list" class="orders-list"></div>
+                        </section>
+
+                        <section class="account-panel hidden" data-panel="wishlist">
+                            <h2><i class="fa-solid fa-heart"></i> Productos favoritos</h2>
+                            <div id="user-wishlist-grid" class="wishlist-grid"></div>
+                        </section>
+
+                        <section class="account-panel hidden" data-panel="profile">
+                            <h2><i class="fa-solid fa-id-card"></i> Mis datos guardados</h2>
+                            <form id="profile-form">
+                                <div class="profile-grid">
+                                    <div class="auth-field">
+                                        <label for="prof-name">Nombre y apellido</label>
+                                        <input id="prof-name" type="text" required minlength="3">
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="prof-phone">Celular</label>
+                                        <input id="prof-phone" type="tel">
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="prof-address">Dirección de entrega</label>
+                                        <input id="prof-address" type="text" placeholder="Av. / Calle / Nro.">
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="prof-district">Distrito / Ciudad</label>
+                                        <input id="prof-district" type="text" placeholder="Ej. Miraflores, Lima">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar datos
+                                </button>
+                                <p id="profile-msg" class="auth-error" style="color:var(--accent-green)"></p>
+                            </form>
+
+                            <hr style="border:0;border-top:1px solid var(--border-color);margin:2rem 0">
+
+                            <h2><i class="fa-solid fa-key"></i> Cambiar contraseña</h2>
+                            <form id="change-password-form">
+                                <div class="profile-grid">
+                                    <div class="auth-field" style="grid-column:1/-1">
+                                        <label for="cp-current">Contraseña actual *</label>
+                                        <div class="password-wrap">
+                                            <input id="cp-current" type="password" autocomplete="current-password" required placeholder="Tu contraseña actual">
+                                            <button type="button" class="toggle-pass-btn" data-toggle-pass="cp-current" aria-label="Mostrar u ocultar"><i class="fa-regular fa-eye"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="cp-new">Nueva contraseña (mín. 6 caracteres) *</label>
+                                        <div class="password-wrap">
+                                            <input id="cp-new" type="password" autocomplete="new-password" required minlength="6" placeholder="Nueva contraseña">
+                                            <button type="button" class="toggle-pass-btn" data-toggle-pass="cp-new" aria-label="Mostrar u ocultar"><i class="fa-regular fa-eye"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="cp-confirm">Confirmar nueva contraseña *</label>
+                                        <div class="password-wrap">
+                                            <input id="cp-confirm" type="password" autocomplete="new-password" required minlength="6" placeholder="Repite la nueva contraseña">
+                                            <button type="button" class="toggle-pass-btn" data-toggle-pass="cp-confirm" aria-label="Mostrar u ocultar"><i class="fa-regular fa-eye"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-outline">
+                                    <i class="fa-solid fa-shield-halved"></i> Actualizar contraseña
+                                </button>
+                                <p id="cp-msg" class="auth-error"></p>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom" style="display:flex;justify-content:center;align-items:center;gap:10px 26px;flex-wrap:wrap">
+            <span>&copy; 2026 Vigilix Security Distribution S.A.C. · RUC 20601234567</span>
+            <span style="display:flex;gap:14px;flex-wrap:wrap">
+                <a href="legal.html#privacidad" style="color:var(--text-secondary)">Protección de Datos</a>
+                <a href="legal.html#terminos" style="color:var(--text-secondary)">Términos</a>
+                <a href="reclamaciones.html" style="color:var(--accent-amber)">Libro de Reclamaciones</a>
+            </span>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="js/productos.js?v=20261129-32"></script>
+    <script src="js/commerce.js?v=20261129-32"></script>
+    <script src="js/auth.js?v=20261129-29"></script>
+    <script src="js/ui.js?v=20261129-19"></script>
+    <script src="js/cuenta.js?v=20261129-34"></script>
+    <script src="js/asistente.js?v=20261129-33"></script>
+</body>
+
+</html>

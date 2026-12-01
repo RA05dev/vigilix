@@ -247,10 +247,30 @@
         }
 
         if (continueBtn) {
-            continueBtn.addEventListener('click', () => commerce.trackCartEvent('begin_checkout'));
+            continueBtn.addEventListener('click', () => {
+                const isGuest = !(window.VigilixAuth && window.VigilixAuth.isLoggedIn());
+                commerce.trackCartEvent('begin_checkout', { checkout_mode: isGuest ? 'invitado' : 'cuenta' });
+            });
+        }
+
+        function refreshAuthNotice() {
+            const notice = document.getElementById('cart-auth-notice');
+            const loginCta = document.getElementById('cart-login-checkout-btn');
+            const loggedIn = Boolean(window.VigilixAuth && window.VigilixAuth.isLoggedIn());
+            if (notice) notice.classList.toggle('hidden', loggedIn);
+            if (loginCta) loginCta.classList.toggle('hidden', loggedIn);
+            if (continueBtn) {
+                continueBtn.textContent = loggedIn ? 'Continuar al envío →' : 'Continuar como invitado →';
+            }
+        }
+
+        if (window.VigilixAuth) {
+            window.VigilixAuth.ready().then(refreshAuthNotice);
+            window.addEventListener('vigilix:auth-changed', refreshAuthNotice);
         }
 
         window.addEventListener('vigilix:cart-updated', renderCart);
+        window.addEventListener('vigilix:catalog-synced', renderCart);
         commerce.trackCartEvent('view_cart');
         renderCart();
     });

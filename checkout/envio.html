@@ -10,33 +10,42 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="checkout.css?v=20261124-10">
+    <link rel="stylesheet" href="checkout.css?v=20261129-29">
 </head>
 
 <body data-checkout-page="envio">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="../index.html"><span>◆</span> VIGILIX</a>
-            <a class="back-link" href="../carrito.html">← Volver al carrito</a>
+            <a class="brand" href="../index.html"><img src="../assets/logo-vigilix.svg" alt="" class="brand-emblem"><span>VIGIL<strong style="color:var(--cyan)">IX</strong></span></a>
+            <ol class="header-steps" aria-label="Progreso de compra">
+                <li class="done"><span class="step-num">✓</span>Carrito</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li class="active"><span class="step-num">2</span>Envío</li>
+                <li class="step-sep" aria-hidden="true">›</li>
+                <li><span class="step-num">3</span>Pago</li>
+            </ol>
+            <div class="header-actions">
+                <span class="ssl-pill">🔒 SSL 256-bit</span>
+                <a class="back-link" href="../carrito.html">← Volver al carrito</a>
+            </div>
         </div>
     </header>
 
     <main class="checkout-shell">
-        <div class="eyebrow">Compra online</div>
-        <h1>Datos de entrega</h1>
-        <p class="lead">Completa tus datos de contacto y elige cómo recibir tu pedido antes de seleccionar tu método de pago.</p>
-
-        <ol class="steps">
-            <li class="done">1. Carrito</li>
-            <li class="active">2. Envío</li>
-            <li>3. Pago y confirmación</li>
-        </ol>
-
-        <div class="notice"><strong>Entrega coordinada:</strong> envío gratis en Lima Metropolitana desde S/ 500.00. En el siguiente paso podrás pagar con Tarjeta, Yape, Plin o contraentrega.</div>
-
         <div class="layout">
-            <form id="shipping-form" class="panel" novalidate>
+            <div class="checkout-main-col">
+                <div class="checkout-page-heading">
+                    <div>
+                        <div class="eyebrow">Paso 2 de 3 · Entrega</div>
+                        <h1>Datos de entrega</h1>
+                        <p class="lead">Completa tu contacto y elige cómo recibir tu pedido antes de seleccionar el pago.</p>
+                    </div>
+                </div>
+
+                <div class="notice"><strong>Entrega coordinada:</strong> envío gratis en Lima Metropolitana desde S/ 500.00. En el siguiente paso podrás pagar con Tarjeta, Yape, Plin o contraentrega.</div>
+
+                <form id="shipping-form" class="panel" novalidate>
                 <h2>Contacto y entrega</h2>
                 <div class="field-grid">
                     <div class="field">
@@ -101,8 +110,9 @@
                 <button class="button button-primary" type="submit">Continuar al pago →</button>
                 <p id="form-error" class="error" role="alert"></p>
             </form>
+            </div>
 
-            <aside class="panel">
+            <aside class="panel sticky-summary">
                 <h2>Resumen</h2>
                 <div id="summary-items"></div>
                 <div class="summary-line"><span>Subtotal</span><strong id="subtotal"></strong></div>
@@ -112,13 +122,18 @@
                 </div>
                 <div class="summary-line"><span>Envío</span><strong id="shipping-cost"></strong></div>
                 <div class="summary-line summary-total"><span>Total</span><strong id="total"></strong></div>
+                <div class="gateway-trust-list">
+                    <span>🚚 Envío gratis en Lima desde S/ 500</span>
+                    <span>📦 Despacho a provincias vía Shalom / Olva</span>
+                </div>
             </aside>
         </div>
     </main>
 
-    <script src="../js/productos.js?v=20261124-10"></script>
-    <script src="../js/commerce.js?v=20261124-10"></script>
-    <script src="../js/checkout.js?v=20261124-10"></script>
+    <script src="../js/productos.js?v=20261129-32"></script>
+    <script src="../js/commerce.js?v=20261129-32"></script>
+    <script src="../js/auth.js?v=20261129-29"></script>
+    <script src="../js/checkout.js?v=20261129-29"></script>
 </body>
 
 </html>

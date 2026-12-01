@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de Reclamaciones Virtual | Vigilix Security Distribution</title>
+    <meta name="description" content="Libro de Reclamaciones Virtual de Vigilix Security Distribution S.A.C. conforme al Código de Protección y Defensa del Consumidor (Ley N° 29571 - INDECOPI).">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WQHF4V39');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css?v=20261129-33">
+    <style>
+        .claims-shell { padding: 1.6rem 0 3.5rem; }
+        .claims-wrap { max-width: 880px; margin: 0 auto; }
+        .claims-header-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .claims-badge-book {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.7rem 1.1rem;
+            border-radius: 10px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: var(--accent-cyan);
+            font-family: var(--font-tech);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .claims-provider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            font-size: 0.86rem;
+        }
+        .claims-provider small { display: block; color: var(--text-secondary); font-size: 0.72rem; text-transform: uppercase; margin-bottom: 2px; }
+        .claims-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.8rem;
+        }
+        .claims-section-title {
+            font-family: var(--font-tech);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin: 1.5rem 0 0.85rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .claims-section-title:first-child { margin-top: 0; }
+        .claims-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .claims-field { display: flex; flex-direction: column; gap: 0.35rem; }
+        .claims-field.full { grid-column: 1 / -1; }
+        .claims-field label { font-size: 0.84rem; color: var(--text-secondary); font-weight: 600; }
+        .claims-field input,
+        .claims-field select,
+        .claims-field textarea {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.72rem 0.9rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .claims-field input:focus,
+        .claims-field select:focus,
+        .claims-field textarea:focus { border-color: var(--accent-cyan); }
+        .claims-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1rem; }
+        .claims-type-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .claims-type-card:has(input:checked) { border-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.09); }
+        .claims-type-card input { width: auto; margin-top: 3px; accent-color: var(--accent-cyan); }
+        .claims-type-card small { display: block; color: var(--text-secondary); font-size: 0.8rem; margin-top: 3px; line-height: 1.4; }
+        .claims-legal-note {
+            margin: 1.2rem 0;
+            padding: 0.9rem 1rem;
+            border-radius: 9px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fde68a;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .claims-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem; cursor: pointer; }
+        .claims-consent input { width: auto; margin-top: 3px; accent-color: var(--accent-cyan); }
+        .claims-receipt {
+            background: var(--bg-surface);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 14px;
+            padding: 2rem;
+            text-align: left;
+        }
+        .claims-code-pill {
+            display: inline-block;
+            font-family: var(--font-tech);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+        }
+        @media (max-width: 700px) {
+            .claims-grid, .claims-type-grid { grid-template-columns: 1fr; }
+            .claims-card { padding: 1.25rem; }
+        }
+        @media print {
+            header, footer, .no-print, #toast-container { display: none !important; }
+            body { background: #fff !important; color: #0f172a !important; }
+            .claims-receipt { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span class="brand-wordmark">VIGIL<strong>IX</strong><em>SECURITY</em></span></a>
+            <button type="button" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu">
+                <a href="index.html#equipos">Productos</a>
+                <a href="rastreo.html">Rastrear pedido</a>
+                <a href="legal.html">Protección de Datos</a>
+                <a href="reclamaciones.html" style="color:var(--accent-cyan)">Libro de Reclamaciones</a>
+            </nav>
+            <div class="header-tools">
+                <a href="cuenta.html" class="account-link" data-account-link><i class="fa-regular fa-user"></i><span>Ingresar</span></a>
+                <a href="admin.html" class="account-link admin-pill hidden" data-admin-only><i class="fa-solid fa-gauge-high"></i><span>Admin</span></a>
+                <a href="carrito.html" class="cart-wrapper" data-client-only title="Ir al carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <div class="cart-counter" id="cart-counter">0</div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="claims-shell">
+        <div class="container claims-wrap">
+            <div class="claims-header-card">
+                <div>
+                    <span class="badge-tech" style="margin-bottom:0.45rem"><i class="fa-solid fa-scale-balanced"></i> LEY N° 29571 · INDECOPI PERÚ</span>
+                    <h1 style="font-size:1.65rem;margin:0 0 0.3rem">Libro de Reclamaciones Virtual</h1>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;margin:0">Conforme al D.S. N° 011-2011-PCM y modificatorias, ponemos a tu disposición nuestra Hoja de Reclamación virtual.</p>
+                </div>
+                <div class="claims-badge-book">
+                    <i class="fa-solid fa-book-open" style="font-size:1.4rem"></i>
+                    <span>HOJA DE RECLAMACIÓN<br><small style="font-size:0.7rem;color:var(--text-secondary)">ATENCIÓN MÁX. 15 DÍAS HÁBILES</small></span>
+                </div>
+            </div>
+
+            <div class="claims-provider">
+                <div><small>Razón Social del Proveedor</small><strong data-contact-company>Vigilix Security Distribution S.A.C.</strong></div>
+                <div><small>RUC</small><strong data-contact-ruc>20601234567</strong></div>
+                <div><small>Domicilio Comercial</small><strong data-contact-address>Av. Javier Prado Este 4200, Surco, Lima</strong></div>
+                <div><small>Correo de Atención</small><strong data-contact-email>proyectos@vigilix-security.com</strong></div>
+            </div>
+
+            <section id="claims-form-card" class="claims-card">
+                <form id="claims-form">
+                    <h2 class="claims-section-title">1. Identificación del Consumidor Reclamante</h2>
+                    <div class="claims-grid">
+                        <div class="claims-field full">
+                            <label for="cl-name">Nombre y apellidos completos *</label>
+                            <input id="cl-name" name="nombre_completo" type="text" required placeholder="Ej. Ana María Torres Quispe">
+                        </div>
+                        <div class="claims-field">
+                            <label for="cl-doc-type">Tipo de documento *</label>
+                            <select id="cl-doc-type" name="tipo_doc" required>
+                                <option value="DNI">DNI</option>
+                                <option value="CE">Carné de Extranjería</option>
+                                <option value="RUC">RUC</option>
+                                <option value="PASAPORTE">Pasaporte</option>
+                            </select>
+                        </div>
+                        <div class="claims-field">
+                            <label for="cl-doc-num">Número de documento *</label>
+                            <input id="cl-doc-num" name="num_doc" type="text" required placeholder="Ej. 72345678">
+                        </div>
+                        <div class="claims-field">
+                            <label for="cl-email">Correo electrónico *</label>
+                            <input id="cl-email" name="correo" type="email" required placeholder="tucorreo@dominio.com">
+                        </div>
+                        <div class="claims-field">
+                            <label for="cl-phone">Teléfono / Celular *</label>
+                            <input id="cl-phone" name="telefono" type="tel" required placeholder="987 654 321">
+                        </div>
+                        <div class="claims-field full">
+                            <label for="cl-address">Domicilio completo *</label>
+                            <input id="cl-address" name="domicilio" type="text" required placeholder="Av. / Calle / Distrito / Ciudad">
+                        </div>
+                    </div>
+
+                    <h2 class="claims-section-title">2. Identificación del Bien Contratado</h2>
+                    <div class="claims-grid">
+                        <div class="claims-field">
+                            <label for="cl-order">Código de pedido o cotización (opcional)</label>
+                            <input id="cl-order" name="codigo_pedido" type="text" placeholder="Ej. VGX-2026-123456">
+                        </div>
+                        <div class="claims-field">
+                            <label for="cl-amount">Monto reclamado en S/ (opcional)</label>
+                            <input id="cl-amount" name="monto_reclamado" type="number" step="0.01" min="0" value="0.00">
+                        </div>
+                        <div class="claims-field full">
+                            <label for="cl-item">Descripción del producto o servicio *</label>
+                            <input id="cl-item" name="descripcion_bien" type="text" required placeholder="Ej. Kit 4 Cámaras IP Hikvision 4MP + NVR PoE">
+                        </div>
+                    </div>
+
+                    <h2 class="claims-section-title">3. Detalle de la Reclamación y Pedido del Consumidor</h2>
+                    <div class="claims-type-grid">
+                        <label class="claims-type-card">
+                            <input type="radio" name="tipo" value="reclamo" checked>
+                            <div>
+                                <strong>Reclamo</strong>
+                                <small>Disconformidad relacionada directamente con los productos o servicios adquiridos.</small>
+                            </div>
+                        </label>
+                        <label class="claims-type-card">
+                            <input type="radio" name="tipo" value="queja">
+                            <div>
+                                <strong>Queja</strong>
+                                <small>Malestar o descontento respecto a la atención al público (no relacionado al producto).</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="claims-grid">
+                        <div class="claims-field full">
+                            <label for="cl-detail">Detalle de lo sucedido *</label>
+                            <textarea id="cl-detail" name="detalle" rows="4" required placeholder="Describe con claridad los hechos, fechas y cualquier observación relevante..."></textarea>
+                        </div>
+                        <div class="claims-field full">
+                            <label for="cl-request">Pedido concreto del consumidor *</label>
+                            <textarea id="cl-request" name="pedido_consumidor" rows="3" required placeholder="Indica la solución que solicitas (ej. cambio de equipo, revisión de garantía, reembolso, aclaración)..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="claims-legal-note">
+                        <strong>Aviso legal (INDECOPI):</strong> La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI. Vigilix dará respuesta a tu hoja de reclamación en un plazo no mayor a <strong>15 días hábiles</strong> improrrogables.
+                    </div>
+
+                    <label class="claims-consent">
+                        <input type="checkbox" id="cl-consent" required>
+                        <span>Declaro que los datos consignados son veraces y autorizo su tratamiento conforme a la <a href="legal.html#privacidad" target="_blank" style="color:var(--accent-cyan);text-decoration:underline">Política de Protección de Datos Personales (Ley N° 29733)</a> exclusivamente para atender esta reclamación.</span>
+                    </label>
+
+                    <p id="claims-error" style="color:#fda4af;font-size:0.88rem;margin-bottom:0.8rem"></p>
+
+                    <button type="submit" id="claims-submit-btn" class="btn-primary" style="width:100%">
+                        <i class="fa-solid fa-paper-plane"></i> Registrar Hoja de Reclamación
+                    </button>
+                </form>
+            </section>
+
+            <section id="claims-receipt" class="claims-receipt hidden"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom" style="display:flex;justify-content:center;align-items:center;gap:10px 26px;flex-wrap:wrap">
+            <span>&copy; 2026 Vigilix Security Distribution S.A.C. · RUC 20601234567</span>
+            <span style="display:flex;gap:14px;flex-wrap:wrap">
+                <a href="legal.html#privacidad" style="color:var(--text-secondary)">Protección de Datos</a>
+                <a href="legal.html#terminos" style="color:var(--text-secondary)">Términos y Condiciones</a>
+                <a href="rastreo.html" style="color:var(--text-secondary)">Seguimiento</a>
+            </span>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="js/productos.js?v=20261129-32"></script>
+    <script src="js/commerce.js?v=20261129-32"></script>
+    <script src="js/auth.js?v=20261129-29"></script>
+    <script src="js/ui.js?v=20261129-19"></script>
+    <script src="js/reclamaciones.js?v=20261129-19"></script>
+    <script src="js/asistente.js?v=20261129-33"></script>
+</body>
+
+</html>

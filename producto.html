@@ -20,15 +20,15 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/base.css?v=20261124-10">
-    <link rel="stylesheet" href="css/producto.css?v=20261124-10">
+    <link rel="stylesheet" href="css/base.css?v=20261129-33">
+    <link rel="stylesheet" href="css/producto.css?v=20261129-19">
 </head>
 
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQHF4V39" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header>
         <div class="container header-content">
-            <a href="index.html" class="logo"><i class="fa-solid fa-shield-halved"></i> VIGILIX</a>
+            <a href="index.html" class="logo"><img src="assets/logo-vigilix.svg" alt="" class="brand-emblem"><span class="brand-wordmark">VIGIL<strong>IX</strong><em>SECURITY</em></span></a>
 
             <button type="button" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
@@ -43,7 +43,13 @@
             </nav>
 
             <div class="header-tools">
-                <a href="carrito.html" class="cart-wrapper" title="Ir al carrito">
+                <a href="cuenta.html" class="account-link" data-account-link title="Mi cuenta">
+                    <i class="fa-regular fa-user"></i><span>Ingresar</span>
+                </a>
+                <a href="admin.html" class="account-link admin-pill hidden" data-admin-only title="Panel de administración">
+                    <i class="fa-solid fa-gauge-high"></i><span>Admin</span>
+                </a>
+                <a href="carrito.html" class="cart-wrapper" data-client-only title="Ir al carrito">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <div class="cart-counter" id="cart-counter">0</div>
                 </a>
@@ -70,6 +76,25 @@
                             <i class="fa-solid fa-shield-halved"></i>
                             <span>Distribución oficial y soporte especializado Vigilix</span>
                         </div>
+
+                        <div class="commercial-benefits">
+                            <div class="commercial-benefit">
+                                <i class="fa-solid fa-truck-fast"></i>
+                                <div><strong>Envío Lima y Provincias</strong><small>Gratis en Lima desde S/ 500</small></div>
+                            </div>
+                            <div class="commercial-benefit">
+                                <i class="fa-solid fa-wallet"></i>
+                                <div><strong>Paga como prefieras</strong><small>Tarjeta, Yape, Plin o contraentrega</small></div>
+                            </div>
+                            <div class="commercial-benefit">
+                                <i class="fa-solid fa-headset"></i>
+                                <div><strong>Asesoría especializada</strong><small>Ayuda para elegir e implementar</small></div>
+                            </div>
+                            <div class="commercial-benefit">
+                                <i class="fa-solid fa-file-invoice"></i>
+                                <div><strong>Boleta o Factura B2B</strong><small>Descuentos por volumen y proyectos</small></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="product-info">
@@ -78,7 +103,7 @@
                         <p class="product-intro" id="product-description"></p>
                         <div class="product-meta">
                             <span><strong>SKU:</strong> <span id="product-sku"></span></span>
-                            <span><strong>Disponibilidad:</strong> En stock</span>
+                            <span><strong>Disponibilidad:</strong> <span id="product-stock-text">En stock</span></span>
                             <span><strong>Moneda:</strong> Soles (PEN)</span>
                         </div>
 
@@ -114,27 +139,13 @@
                             </div>
                         </div>
 
-                        <a id="product-whatsapp-btn" class="btn-whatsapp-inline" href="#" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-whatsapp"></i> Consultar este equipo por WhatsApp
-                        </a>
-
-                        <div class="commercial-benefits">
-                            <div class="commercial-benefit">
-                                <i class="fa-solid fa-truck-fast"></i>
-                                <div><strong>Envío Lima y Provincias</strong><small>Gratis en Lima desde S/ 500</small></div>
-                            </div>
-                            <div class="commercial-benefit">
-                                <i class="fa-solid fa-wallet"></i>
-                                <div><strong>Paga como prefieras</strong><small>Tarjeta, Yape, Plin o contraentrega</small></div>
-                            </div>
-                            <div class="commercial-benefit">
-                                <i class="fa-solid fa-headset"></i>
-                                <div><strong>Asesoría especializada</strong><small>Ayuda para elegir e implementar</small></div>
-                            </div>
-                            <div class="commercial-benefit">
-                                <i class="fa-solid fa-file-invoice"></i>
-                                <div><strong>Boleta o Factura B2B</strong><small>Descuentos por volumen y proyectos</small></div>
-                            </div>
+                        <div class="product-secondary-actions">
+                            <button type="button" id="product-fav-btn" class="btn-fav-inline" onclick="toggleProductFavorite()">
+                                <i class="fa-regular fa-heart"></i> Guardar en favoritos
+                            </button>
+                            <a id="product-whatsapp-btn" class="btn-whatsapp-inline" href="#" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -261,17 +272,24 @@
     </main>
 
     <footer>
-        <div class="container footer-bottom">
-            &copy; 2026 Vigilix Security Distribution. Seguridad electrónica para hogares y empresas.
+        <div class="container footer-bottom" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <span>&copy; 2026 Vigilix Security Distribution S.A.C. · RUC 20601234567</span>
+            <span style="display:flex;gap:14px;flex-wrap:wrap">
+                <a href="legal.html#privacidad" style="color:var(--text-secondary)">Protección de Datos</a>
+                <a href="legal.html#garantias" style="color:var(--text-secondary)">Garantías</a>
+                <a href="reclamaciones.html" style="color:var(--accent-amber)">Libro de Reclamaciones</a>
+            </span>
         </div>
     </footer>
 
     <div id="toast-container"></div>
 
-    <script src="js/productos.js?v=20261124-10"></script>
-    <script src="js/commerce.js?v=20261124-10"></script>
-    <script src="js/ui.js?v=20261124-10"></script>
-    <script src="js/producto.js?v=20261124-10"></script>
+    <script src="js/productos.js?v=20261129-32"></script>
+    <script src="js/commerce.js?v=20261129-32"></script>
+    <script src="js/auth.js?v=20261129-29"></script>
+    <script src="js/ui.js?v=20261129-19"></script>
+    <script src="js/producto.js?v=20261129-19"></script>
+    <script src="js/asistente.js?v=20261129-33"></script>
 </body>
 
 </html>
